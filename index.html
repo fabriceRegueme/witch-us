@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Witch – cartes de vocabulaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --felt:#b84f0a; --felt-2:#8f3b06; --ink:#fff4e6; --ink-soft:#ffe2c4;
+  --card:#fbf6e9; --card-edge:#d9cfb4; --black:#1d1b19; --red:#b3261e;
+  --chip:#7a3205; --chip-on:#fff4e6; --chip-on-ink:#7a3205;
+  --serif:'Outfit','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--felt:#8f3b06;--felt-2:#6b2a03;--chip:#5a2503}
+}
+:root[data-theme="dark"]{--felt:#8f3b06;--felt-2:#6b2a03;--chip:#5a2503}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);
+  background:radial-gradient(ellipse at 50% 0%,var(--felt) 0%,var(--felt-2) 80%) var(--felt-2);
+}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2rem,6vw,3.2rem);margin:0 0 6px;letter-spacing:-.02em}
+.sub{margin:0 0 22px;color:var(--ink-soft);max-width:60ch;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.bar .sp{flex:1}
+button.chip{
+  font:500 .92rem var(--sans);color:var(--ink);background:var(--chip);
+  border:1px solid rgba(243,236,216,.25);border-radius:999px;padding:8px 14px;cursor:pointer;
+}
+button.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+button.chip:focus-visible,.card:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
+.count{font-size:.9rem;color:var(--ink-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.card{
+  all:unset;display:block;box-sizing:border-box;width:100%;cursor:pointer;aspect-ratio:5/7;perspective:900px;
+  -webkit-tap-highlight-color:transparent;
+}
+.in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flipped .in{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:var(--card);color:var(--black);border-radius:12px;border:1px solid var(--card-edge);
+  box-shadow:0 6px 14px rgba(0,0,0,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  padding:34px 14px;
+}
+.face.back{transform:rotateY(180deg);background:#f4ecd3}
+.face::after{content:"";position:absolute;inset:7px;border:1px solid var(--card-edge);border-radius:8px;pointer-events:none}
+.red{color:var(--red)}
+.corner{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;font-family:var(--serif);font-weight:800;font-size:1.15rem;z-index:1}
+.corner small{font-size:1.05rem;margin-top:2px}
+.corner.tl{top:14px;left:14px}
+.corner.br{bottom:14px;right:14px;transform:rotate(180deg)}
+.word{font-family:var(--serif);font-weight:800;font-size:clamp(1.25rem,3.6vw,1.6rem);line-height:1.15;display:block}
+.pron{display:block;margin-top:10px;font-size:.88rem;font-weight:500;color:#5a5448;letter-spacing:.02em}
+.tag{display:block;margin-top:12px;font-size:.78rem;color:#7b7464}
+.pip{position:absolute;left:50%;top:50%;font-size:5.5rem;opacity:.07;transform:translate(-50%,-50%);pointer-events:none}
+.help{margin-top:30px;font-size:.88rem;color:var(--ink-soft);line-height:1.5;max-width:70ch}
+.cw{position:relative;width:100%;min-width:0}
+.chap{grid-column:1/-1;margin:18px 0 0;font:800 1.5rem var(--serif)}
+.spk{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--card-edge);background:var(--card);color:var(--black);font-size:1.15rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:0}
+.spk:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.nosound .spk,.nosound #auto{display:none}
+.tabs{margin-bottom:14px}
+select.chip{
+  appearance:none;-webkit-appearance:none;min-width:190px;max-width:100%;cursor:pointer;
+  font:500 .95rem var(--sans);color:var(--ink);
+  padding:9px 38px 9px 16px;border:1px solid rgba(243,236,216,.35);border-radius:999px;
+  background:var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f3ecd8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+  transition:border-color .15s,background-color .15s;
+}
+select.chip:hover{border-color:rgba(243,236,216,.7);background-color:#8f3b06}
+select.chip:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
+select.chip option{background:#7a3205;color:#fff4e6}
+button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;text-align:center}
+.qbox,#gr details{background:var(--card);color:var(--black);border:1px solid var(--card-edge);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.qbox{max-width:620px;padding:22px}
+.qcount{margin:0 0 6px;color:#5a5448;font-size:.9rem}
+.qword{font-family:var(--serif);font-weight:800;font-size:clamp(1.6rem,6vw,2.2rem);margin:6px 0 4px}
+.qpron{margin:0 0 14px;color:#5a5448}
+.qopt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;font:500 1rem var(--sans);color:var(--black);background:#fff8e6;border:1px solid var(--card-edge);border-radius:10px;cursor:pointer}
+.qopt.ok{background:#cfe8cf;border-color:#2f7d32}
+.qopt.no{background:#f3d0cc;border-color:var(--red)}
+.qopt:focus-visible,.qbtn:focus-visible,summary:focus-visible{outline:3px solid #b8860b;outline-offset:2px}
+.qbtn{margin-top:10px;font:700 1rem var(--sans);padding:10px 16px;border-radius:999px;border:0;background:var(--felt);color:var(--ink);cursor:pointer}
+.qres{font-family:var(--serif);font-weight:800;font-size:1.8rem;margin:0 0 8px}
+#gr{max-width:760px;display:grid;gap:12px}
+#gr details{padding:0 18px}
+#gr summary{cursor:pointer;padding:14px 0;font:800 1.15rem var(--serif)}
+#gr details[open] summary{border-bottom:1px solid var(--card-edge)}
+#gr .gt{margin:12px 0;line-height:1.55}
+#gr ul{margin:0 0 14px;padding:0;list-style:none}
+#gr li{padding:7px 0;border-top:1px dotted var(--card-edge)}
+#gr li b{font-family:var(--serif)}
+#gr li span{display:block;color:#5a5448;font-size:.92rem}
+.vw{overflow-x:auto;max-width:820px}
+.vt{width:100%;border-collapse:collapse;background:var(--card);color:var(--black);border-radius:12px;overflow:hidden}
+.vt th,.vt td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--card-edge);font-size:.95rem}
+.vt th{font:800 1rem var(--serif);background:#f4ecd3}
+.vt td:first-child{font-family:var(--serif);font-weight:800}
+.vt button{background:none;border:0;cursor:pointer;font-size:1.05rem}
+#vs{font:500 1rem var(--sans);padding:9px 14px;border-radius:999px;border:1px solid rgba(243,236,216,.4);background:var(--chip);color:var(--ink);min-width:220px}
+#vs::placeholder{color:var(--ink-soft)}
+.cw .kn{position:absolute;top:12px;right:44px;z-index:5;width:28px;height:28px;border-radius:50%;border:1px solid var(--card-edge);background:var(--card);color:#2f7d32;font:700 .9rem var(--sans);cursor:pointer;padding:0}
+.cw .kn.no{right:12px;color:var(--red)}
+.cw.kd .card .face::after{border-color:#2f7d32;border-width:2px}
+.cw.ku .card .face::after{border-color:var(--red);border-width:2px}
+.chap .dn{margin-left:10px;font-size:.8rem;padding:4px 10px}
+.qinput{font:500 1.1rem var(--sans);padding:10px 12px;border-radius:10px;border:1px solid var(--card-edge);width:100%;margin:8px 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;max-width:720px}
+.pt{font:700 1rem var(--serif);min-height:84px;padding:8px;border-radius:12px;border:1px solid var(--card-edge);background:var(--felt-2);color:var(--ink);cursor:pointer}
+.pt.o{background:var(--card);color:var(--black)}
+.pt.m{background:#cfe8cf;color:var(--black);border-color:#2f7d32}
+.sc{background:var(--card);color:var(--black);border-radius:12px;padding:14px 18px;margin:0 0 12px;max-width:720px}
+.sc h3{margin:0 0 6px;font-family:var(--serif)}.sc p{margin:0;line-height:1.5}
+.ib{background:none;border:0;cursor:pointer;font-size:1.05rem;margin-left:8px;padding:2px 6px}
+.sc .ex{margin-top:6px;color:#5a5448;font-style:italic}
+#is,#pvs{font:500 1rem var(--sans);padding:9px 14px;border-radius:999px;border:1px solid rgba(243,236,216,.4);background:var(--chip);color:var(--ink);min-width:240px}
+#is::placeholder,#pvs::placeholder{color:var(--ink-soft)}
+#tabs{font-weight:700;min-width:240px}
+@media (prefers-reduced-motion:reduce){.in{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>The Witch – cartes de vocabulaire</h1>
+  <p class="sub">Cartes, quiz, verbes, expressions et grammaire pour The Witch (chapitres 1 à 27 pour l’instant (le prologue est dans le chapitre 1)). Touche une carte pour la retourner : anglais d’un côté, traduction de l’autre, avec la prononciation simplifiée.</p>
+  <div class="bar tabs">
+    <select id="tabs" class="chip" aria-label="Section">
+      <option value="cards">Cartes</option>
+      <option value="quiz">Quiz</option>
+      <option value="verbs">Verbes irréguliers</option>
+      <option value="pairs">Paires</option>
+      <option value="story">Histoire</option>
+      <option value="idioms">Expressions</option>
+      <option value="pv">Verbes à particule</option>
+      <option value="gram">Grammaire</option>
+    </select>
+  </div>
+  <div id="v-cards">
+  <div class="bar" id="filters" role="group" aria-label="Chapitres"></div>
+  <div class="bar">
+    <button class="chip" id="shuffle" type="button">Mélanger</button>
+    <button class="chip" id="mode" type="button" aria-pressed="false">Voir le français d’abord</button>
+    <button class="chip" id="reset" type="button">Remettre dans l’ordre</button>
+    <button class="chip" id="ess" type="button" aria-pressed="false">Mots essentiels</button>
+    <button class="chip" id="due" type="button" aria-pressed="false">À réviser (0)</button>
+    <button class="chip" id="auto" type="button" aria-pressed="true">Son à la retournée</button>
+    <select id="vacc" class="chip" aria-label="Accent"><option value="en-US">Accent US</option><option value="en-GB">Accent UK</option></select>
+    <select id="vrate" class="chip" aria-label="Vitesse"><option value=".6">Lent</option><option value=".85" selected>Normal</option><option value="1.05">Rapide</option></select>
+    <span class="sp"></span>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <p class="count" id="prog"></p>
+  <div class="grid" id="grid"></div>
+  <div class="bar" style="margin-top:20px"><button class="chip" id="exp" type="button">Copier la liste du vocabulaire</button><span class="count" id="expm"></span></div>
+  <p class="help">Prononciation : « eu » comme dans <em>peur</em>, « dh » = <em>th</em> de <em>the</em> (langue entre les dents), majuscules = syllabe accentuée. Le bouton 🔊 de chaque carte prononce le mot en anglais américain, avec la voix de ton appareil.</p>
+</div>
+  <section id="v-quiz" hidden>
+    <div class="bar">
+      <select id="qmode" class="chip" aria-label="Type de quiz"><option value="vocab">Vocabulaire</option><option value="srs">Révision espacée (du jour)</option><option value="verbs">Verbes irréguliers</option><option value="gram">Grammaire</option><option value="review">À revoir</option><option value="listen">Écoute</option><option value="typing">Saisie libre</option><option value="oral">Dire le mot (micro)</option><option value="story">Compréhension</option><option value="idioms">Expressions</option><option value="pv">Verbes à particule</option><option value="particles">Particules (phrases à compléter)</option></select>
+      <select id="qch" class="chip" aria-label="Chapitre"></select><button class="chip qstep" type="button" id="qchp" aria-label="Chapitre précédent">◀</button><button class="chip qstep" type="button" id="qchn" aria-label="Chapitre suivant">▶</button>
+      <button class="chip" id="qdir" type="button" aria-pressed="false">Anglais → français</button>
+      <button class="chip" id="qstart" type="button">Nouveau quiz</button>
+    </div>
+    <div class="qbox" id="qbox" aria-live="polite"></div>
+  </section>
+  <section id="v-verbs" hidden>
+    <p class="sub">Les verbes irréguliers les plus utiles pour lire le livre : infinitif, prétérit, participe passé. Le bouton 🔊 prononce les trois formes.</p>
+    <div class="bar"><input id="vs" type="search" placeholder="Chercher un verbe" aria-label="Chercher un verbe"><span class="count" id="vcount"></span></div>
+    <div class="vw"><table class="vt"><thead><tr><th>Infinitif</th><th>Prétérit</th><th>Participe</th><th>Français</th><th></th></tr></thead><tbody id="vb"></tbody></table></div>
+  </section>
+  <section id="v-pairs" hidden>
+    <div class="bar"><select id="pch" class="chip" aria-label="Chapitre"></select><button class="chip" type="button" id="pchprev" aria-label="Chapitre précédent">◀</button><button class="chip" type="button" id="pchnext" aria-label="Chapitre suivant">▶</button><button class="chip" id="pnew" type="button">Nouvelle partie</button><span class="count" id="pst" aria-live="polite"></span></div>
+    <div class="pgrid" id="pg"></div>
+  </section>
+  <section id="v-story" hidden>
+    <p class="sub">Résumés en français, écrits avec mes mots. Fais ensuite le quiz « Compréhension » dans l’onglet Quiz.</p>
+    <div id="sm"></div>
+  </section>
+  <section id="v-pv" hidden>
+    <p class="sub">Les verbes à particule (verbe + petit mot) sont partout en anglais. Chaque entrée a un exemple et un bouton 🔊. Le quiz est dans l’onglet Quiz.</p>
+    <div class="bar"><input id="pvs" type="search" placeholder="Chercher un verbe" aria-label="Chercher un verbe à particule"><span class="count" id="pvcount"></span></div>
+    <div id="pvl"></div>
+  </section>
+  <section id="v-idioms" hidden>
+    <p class="sub">Expressions courantes de l’anglais, avec leur sens en français. Le bouton 🔊 prononce l’expression. Le quiz « Expressions » est dans l’onglet Quiz.</p>
+    <div class="bar"><input id="is" type="search" placeholder="Chercher une expression" aria-label="Chercher une expression"><span class="count" id="icount"></span></div>
+    <div id="il"></div>
+  </section>
+  <section id="v-gram" hidden>
+    <p class="sub">Les points de grammaire utiles pour lire le livre. Touche une règle pour la déplier.</p>
+    <div id="gr"></div>
+  </section>
+</main>
+<script>
+var SUITKEYS=["c","s","h","d"];
+var SUITS={
+  c:{sym:"♣",name:"Paysage",red:false},
+  s:{sym:"♠",name:"Camp",red:false},
+  h:{sym:"♥",name:"Animaux",red:true},
+  d:{sym:"♦",name:"Mots utiles",red:true}
+};
+// [anglais, prononciation, français, chapitre]
+var DATA=[
+["heir", "èr", "héritier", 1, ["He is the heir to the farm.", "Il est l’héritier de la ferme."]],
+["to entrust", "to in-TREUST", "confier", 1, ["I entrust you with the keys.", "Je te confie les clés."]],
+["prematurely", "pri-ma-TCHOUR-li", "prématurément", 1, ["Her hair turned gray prematurely.", "Ses cheveux ont grisonné prématurément."]],
+["wrinkles", "RIN-k’lz", "rides", 1, ["He has deep wrinkles.", "Il a des rides profondes."]],
+["sullenly", "SEUL-eun-li", "d’un air maussade", 1, ["She sat sullenly in the car.", "Elle était assise dans la voiture d’un air maussade."]],
+["vantage point", "VAN-tidj point", "point de vue (en hauteur)", 1, ["From this vantage point, we see the town.", "De ce point de vue, on voit toute la ville."]],
+["overgrown", "Ô-veur-GRÔN", "envahi par les herbes", 1, ["The garden is overgrown.", "Le jardin est envahi par les herbes."]],
+["sturdy", "STEUR-di", "robuste", 1, ["It’s a sturdy table.", "C’est une table robuste."]],
+["knocker", "NO-keur", "heurtoir", 1, ["The door has a brass knocker.", "La porte a un heurtoir en laiton."]],
+["to wheeze", "to ouiz", "respirer avec un sifflement", 1, ["He wheezed after the stairs.", "Il sifflait en respirant après l’escalier."]],
+["musty", "MEUS-ti", "qui sent le renfermé", 1, ["The cellar smells musty.", "La cave sent le renfermé."]],
+["apparition", "a-pa-RI-ch’n", "apparition", 1, ["She saw an apparition.", "Elle a vu une apparition."]],
+["vacant", "VÉÏ-kent", "vide, inoccupé", 1, ["The house has been vacant for years.", "La maison est vide depuis des années."]],
+["spouse", "spaous", "époux, épouse", 2, ["Bring your spouse.", "Viens avec ton conjoint."]],
+["to darn", "to darn", "repriser", 2, ["She darned my socks.", "Elle a reprisé mes chaussettes."]],
+["pottage", "PO-tidj", "potage épais", 2, ["They ate bean pottage.", "Ils ont mangé un potage de haricots."]],
+["fretful", "FRÈT-foul", "inquiet, agité", 2, ["The baby was fretful.", "Le bébé était agité."]],
+["musket", "MEUS-kit", "mousquet", 2, ["The soldier carried a musket.", "Le soldat portait un mousquet."]],
+["seclusion", "si-KLOU-j’n", "isolement", 2, ["They live in seclusion.", "Ils vivent isolés."]],
+["to relish", "to RÈ-lich", "savourer", 2, ["He relished the silence.", "Il savourait le silence."]],
+["to cherish", "to TCHÈ-rich", "chérir", 2, ["I cherish this memory.", "Je chéris ce souvenir."]],
+["amiss", "a-MIS", "de travers", 2, ["Something is amiss.", "Quelque chose cloche."]],
+["indulgently", "in-DEUL-djent-li", "avec indulgence", 2, ["He smiled indulgently.", "Il a souri avec indulgence."]],
+["brambles", "BRAM-b’lz", "ronces", 2, ["She got caught in the brambles.", "Elle s’est prise dans les ronces."]],
+["barren", "BA-r’n", "stérile, aride", 2, ["The land was barren.", "La terre était aride."]],
+["to lurk", "to leurk", "rôder", 3, ["Someone is lurking outside.", "Quelqu’un rôde dehors."]],
+["scruffy", "SKREU-fi", "miteux, ébouriffé", 3, ["A scruffy dog followed us.", "Un chien ébouriffé nous a suivis."]],
+["plaintive", "PLÉÏN-tiv", "plaintif", 3, ["The cat gave a plaintive cry.", "Le chat a poussé un cri plaintif."]],
+["drab", "drab", "terne", 3, ["The room was drab.", "La pièce était terne."]],
+["woolen", "OUOU-l’n", "en laine", 3, ["He wore a woolen hat.", "Il portait un bonnet en laine."]],
+["ghostly", "GÔST-li", "spectral", 3, ["A ghostly light appeared.", "Une lumière spectrale est apparue."]],
+["to conceal", "to kon-SIL", "dissimuler", 3, ["She concealed her fear.", "Elle a dissimulé sa peur."]],
+["crimson", "KRIM-z’n", "cramoisi", 3, ["The sky turned crimson.", "Le ciel est devenu cramoisi."]],
+["to bargain", "to BAR-guin", "marchander", 3, ["They bargained over the price.", "Ils ont marchandé sur le prix."]],
+["willowy", "OUI-lô-i", "svelte", 4, ["She is tall and willowy.", "Elle est grande et svelte."]],
+["throaty", "THRÔ-ti", "rauque", 4, ["He has a throaty laugh.", "Il a un rire rauque."]],
+["to berate", "to bi-RÉÏT", "réprimander", 4, ["The coach berated the team.", "L’entraîneur a réprimandé l’équipe."]],
+["to interject", "to in-teur-DJEKT", "intervenir (en coupant)", 4, ["She interjected with a question.", "Elle a coupé la parole avec une question."]],
+["thinly veiled", "THIN-li véïld", "à peine voilé", 4, ["It was a thinly veiled threat.", "C’était une menace à peine voilée."]],
+["hostility", "hos-TI-li-ti", "hostilité", 4, ["I felt his hostility.", "J’ai senti son hostilité."]],
+["estranged", "is-TRÉÏNDJD", "brouillé, éloigné", 4, ["He is estranged from his father.", "Il est brouillé avec son père."]],
+["grime", "graïm", "crasse", 4, ["The window was covered in grime.", "La fenêtre était couverte de crasse."]],
+["stake", "stéïk", "poteau, enjeu", 4, ["Much is at stake.", "Il y a beaucoup en jeu."]],
+["reception", "ri-SEP-ch’n", "réseau (téléphone), accueil", 5, ["There is no reception here.", "Il n’y a pas de réseau ici."]],
+["to scour", "to skaour", "fouiller, récurer", 5, ["We scoured the house.", "Nous avons fouillé toute la maison."]],
+["unkempt", "eun-KEMPT", "négligé", 5, ["His hair was unkempt.", "Ses cheveux étaient en désordre."]],
+["to rustle", "to REU-s’l", "bruisser", 5, ["Leaves rustled in the wind.", "Les feuilles bruissaient dans le vent."]],
+["ulterior motive", "eul-TI-ri-eur MÔ-tiv", "arrière-pensée", 5, ["Does he have an ulterior motive?", "A-t-il une arrière-pensée ?"]],
+["benefactors", "BÈ-ne-fak-teurz", "mécènes", 5, ["The museum thanks its benefactors.", "Le musée remercie ses mécènes."]],
+["assisted living", "a-SIS-tid LI-ving", "résidence pour seniors", 5, ["She moved to assisted living.", "Elle a emménagé dans une résidence pour seniors."]],
+["will", "oul", "testament", 5, ["He left a will.", "Il a laissé un testament."]],
+["to purchase", "to PEUR-tchis", "acheter", 5, ["They plan to purchase the house.", "Ils prévoient d’acheter la maison."]],
+["herbs", "eurbz", "herbes aromatiques", 6, ["I grow herbs on the balcony.", "Je fais pousser des herbes sur le balcon."]],
+["widow", "OUI-dô", "veuve", 6, ["She is a widow.", "Elle est veuve."]],
+["gravelly", "GRA-v’l-i", "rocailleux (voix)", 6, ["He has a gravelly voice.", "Il a une voix rocailleuse."]],
+["to steep", "to stip", "faire infuser", 6, ["Steep the tea for five minutes.", "Fais infuser le thé cinq minutes."]],
+["satchel", "SA-tch’l", "besace, cartable", 6, ["He carried a leather satchel.", "Il portait une besace en cuir."]],
+["paltry", "POL-tri", "dérisoire", 6, ["It’s a paltry sum.", "C’est une somme dérisoire."]],
+["bonnet", "BO-nit", "bonnet (ancien)", 6, ["She wore a white bonnet.", "Elle portait un bonnet blanc."]],
+["shawl", "chol", "châle", 6, ["Put a shawl around your shoulders.", "Mets un châle sur tes épaules."]],
+["peril", "PÈ-ril", "danger", 6, ["You are in peril.", "Tu es en danger."]],
+["spindly", "SPIND-li", "maigre, grêle", 6, ["The tree has spindly branches.", "L’arbre a des branches grêles."]],
+["prying", "PRAÏ-ing", "indiscret", 6, ["I hate prying eyes.", "Je déteste les regards indiscrets."]],
+["to tread", "to trèd", "marcher, avancer", 6, ["Tread carefully.", "Avance avec prudence."]],
+["venison", "VÈ-ni-s’n", "venaison", 7, ["We ate venison stew.", "Nous avons mangé un ragoût de venaison."]],
+["stout", "staout", "trapu, robuste", 7, ["He was a stout man.", "C’était un homme trapu."]],
+["girth", "gueurth", "tour de taille", 7, ["The tree has a wide girth.", "L’arbre a un grand tour."]],
+["wares", "ouèrz", "marchandises", 7, ["He sold his wares at the market.", "Il vendait ses marchandises au marché."]],
+["curse", "keurs", "malédiction", 7, ["They say there is a curse.", "On dit qu’il y a une malédiction."]],
+["proclamation", "pro-kla-MÉÏ-ch’n", "proclamation", 7, ["The king made a proclamation.", "Le roi a fait une proclamation."]],
+["solemnly", "SO-lem-li", "solennellement", 7, ["He solemnly promised.", "Il a promis solennellement."]],
+["folk", "fôk", "gens", 7, ["Country folk are kind.", "Les gens de la campagne sont gentils."]],
+["to tarry", "to TA-ri", "s’attarder", 7, ["Do not tarry.", "Ne t’attarde pas."]],
+["birthright", "BEURTH-raït", "droit de naissance", 8, ["Land was his birthright.", "La terre était son droit de naissance."]],
+["nook and cranny", "nouk and KRA-ni", "recoin", 8, ["We explored every nook and cranny.", "Nous avons exploré chaque recoin."]],
+["folklore", "FÔK-lor", "folklore", 8, ["It’s part of local folklore.", "Cela fait partie du folklore local."]],
+["cynicism", "SI-ni-si-z’m", "cynisme", 8, ["She was full of teenage cynicism.", "Elle était pleine du cynisme de l’adolescence."]],
+["frigid", "FRI-djid", "glacial", 8, ["The air was frigid.", "L’air était glacial."]],
+["disembodied", "dis-im-BO-did", "sans corps", 8, ["A disembodied voice spoke.", "Une voix sans corps a parlé."]],
+["inanimate", "in-A-ni-mit", "inanimé", 8, ["A rock is an inanimate object.", "Un rocher est un objet inanimé."]],
+["hazy", "HÉÏ-zi", "flou", 8, ["My memory is hazy.", "Mon souvenir est flou."]],
+["to huddle", "to HEU-d’l", "se blottir", 8, ["They huddled for warmth.", "Ils se sont blottis pour avoir chaud."]],
+["wobbly", "OUO-bli", "vacillant", 8, ["My knees felt wobbly.", "Mes genoux flageolaient."]],
+["cocoon", "ko-KOUN", "cocon", 9, ["I made a warm cocoon.", "Je me suis fait un cocon bien chaud."]],
+["goose pimples", "gouus PIM-p’lz", "chair de poule", 9, ["I got goose pimples.", "J’ai eu la chair de poule."]],
+["bolt upright", "bôlt EUP-raït", "tout droit", 9, ["She sat bolt upright.", "Elle s’est redressée d’un coup."]],
+["low-pitched", "lô-PITCHT", "grave", 9, ["He has a low-pitched voice.", "Il a une voix grave."]],
+["to moan", "to môn", "gémir", 9, ["He moaned in his sleep.", "Il gémissait dans son sommeil."]],
+["vivid", "VI-vid", "vif, très net", 10, ["I had a vivid dream.", "J’ai fait un rêve très net."]],
+["to toss and turn", "to tos and teurn", "se retourner sans cesse", 10, ["I tossed and turned all night.", "Je me suis retourné toute la nuit."]],
+["surly", "SEUR-li", "hargneux", 10, ["The guard was surly.", "Le gardien était hargneux."]],
+["to crave", "to kraïv", "avoir très envie de", 10, ["I crave chocolate.", "J’ai très envie de chocolat."]],
+["to coax", "to kôks", "persuader doucement", 10, ["She coaxed him to eat.", "Elle l’a persuadé de manger."]],
+["fortnight", "FORT-naït", "quinzaine", 11, ["We’ll be back in a fortnight.", "Nous serons de retour dans quinze jours."]],
+["nursemaid", "NEURS-méïd", "nourrice", 11, ["They hired a nursemaid.", "Ils ont engagé une nourrice."]],
+["to detest", "to di-TEST", "détester", 11, ["I detest the cold.", "Je déteste le froid."]],
+["knuckles", "NEU-k’lz", "articulations des doigts", 11, ["His knuckles turned white.", "Ses articulations ont blanchi."]],
+["to ail", "to éïl", "affliger, faire souffrir", 11, ["What ails you?", "Qu’est-ce qui te tracasse ?"]],
+["vexing", "VEK-sing", "agaçant", 11, ["It’s a vexing problem.", "C’est un problème agaçant."]],
+["forthwith", "for-THOUITH", "sur-le-champ", 11, ["Come forthwith!", "Viens sur-le-champ !"]],
+["bloodletting", "BLEUD-lè-ting", "saignée (médecine ancienne)", 11, ["Bloodletting was a common treatment.", "La saignée était un traitement courant."]],
+["withered", "OUI-dheurd", "flétri", 11, ["The plant was withered.", "La plante était flétrie."]],
+["crone", "krôn", "vieille femme (péjoratif)", 11, ["The tale features a wicked crone.", "Le conte met en scène une vieille sorcière."]],
+["to bestow", "to bi-STÔ", "accorder, conférer", 11, ["They bestowed an honor on him.", "Ils lui ont conféré un honneur."]],
+["sojourn", "SO-djeurn", "séjour", 11, ["A sojourn in Paris.", "Un séjour à Paris."]],
+["scowl", "skaoul", "regard noir", 11, ["She gave me a scowl.", "Elle m’a lancé un regard noir."]],
+["petticoat", "PÈ-ti-kôt", "jupon", 12, ["She wore a long petticoat.", "Elle portait un long jupon."]],
+["to frequent", "to FRI-kwent", "fréquenter", 12, ["He frequents the market.", "Il fréquente le marché."]],
+["spurious", "SPYOUR-i-eus", "fallacieux, faux", 12, ["It’s a spurious claim.", "C’est une affirmation fallacieuse."]],
+["wholeheartedly", "hôl-HAR-tid-li", "de tout cœur", 12, ["I wholeheartedly agree.", "Je suis tout à fait d’accord."]],
+["twinge", "twindj", "pincement", 12, ["I felt a twinge of regret.", "J’ai ressenti un pincement de regret."]],
+["to disobey", "to dis-o-BÉÏ", "désobéir", 12, ["Don’t disobey your parents.", "Ne désobéis pas à tes parents."]],
+["to waft", "to ouaft", "flotter (odeur, fumée)", 13, ["Smoke wafted from the kitchen.", "De la fumée flottait depuis la cuisine."]],
+["unimpressed", "eun-im-PRÈST", "peu impressionné", 13, ["He looked unimpressed.", "Il avait l’air peu impressionné."]],
+["toaster", "TÔ-steur", "grille-pain", 13, ["The toaster is smoking.", "Le grille-pain fume."]],
+["curator", "kyou-RÉÏ-teur", "conservateur (de musée)", 14, ["The curator showed us around.", "Le conservateur nous a fait visiter."]],
+["stained-glass", "stéïnd-GLAS", "vitrail", 14, ["The church has stained-glass windows.", "L’église a des vitraux."]],
+["tweed", "touid", "tweed", 14, ["He wore a tweed jacket.", "Il portait une veste en tweed."]],
+["suspenders", "seus-PEN-deurz", "bretelles", 14, ["Grandpa wears suspenders.", "Papi porte des bretelles."]],
+["whippersnapper", "OUI-peur-snap-eur", "jeune effronté", 14, ["Listen, you young whippersnapper.", "Écoute, jeune effronté."]],
+["artifact", "AR-ti-fakt", "objet ancien", 14, ["The museum displays ancient artifacts.", "Le musée expose des objets anciens."]],
+["authenticity", "o-then-TI-si-ti", "authenticité", 14, ["They checked its authenticity.", "Ils ont vérifié son authenticité."]],
+["spinning wheel", "SPI-ning ouil", "rouet", 14, ["A spinning wheel stood in the corner.", "Un rouet se trouvait dans le coin."]],
+["craftsmanship", "KRAFTS-man-chip", "savoir-faire", 14, ["The craftsmanship is superb.", "Le savoir-faire est superbe."]],
+["parlor", "PAR-leur", "salon (ancien)", 14, ["They sat in the parlor.", "Ils se sont assis au salon."]],
+["pitch", "pitch", "argumentaire", 14, ["He gave his pitch to investors.", "Il a présenté son argumentaire aux investisseurs."]],
+["likeness", "LAÏK-nis", "ressemblance, portrait", 14, ["It’s a good likeness of her.", "C’est un bon portrait d’elle."]],
+["utmost", "EUT-môst", "le plus grand", 14, ["We treat it with the utmost care.", "Nous le traitons avec le plus grand soin."]],
+["to acquire", "to a-KOUAÏ-eur", "acquérir", 14, ["They acquired a rare book.", "Ils ont acquis un livre rare."]],
+["bedstead", "BÈD-stèd", "châlit", 15, ["The old bedstead creaked.", "Le vieux châlit a grincé."]],
+["humors", "HIOU-meurz", "humeurs (médecine ancienne)", 15, ["They believed in four humors.", "Ils croyaient aux quatre humeurs."]],
+["to barter", "to BAR-teur", "troquer", 15, ["They bartered eggs for bread.", "Ils ont troqué des œufs contre du pain."]],
+["shabby", "CHA-bi", "miteux", 15, ["The cottage looked shabby.", "La chaumière avait l’air miteuse."]],
+["lancet", "LAN-sit", "lancette", 15, ["The doctor used a lancet.", "Le médecin a utilisé une lancette."]],
+["forceps", "FOR-seps", "forceps, pince", 15, ["He used forceps to remove it.", "Il a utilisé une pince pour l’enlever."]],
+["guttural", "GEU-teu-r’l", "guttural", 15, ["He made a guttural sound.", "Il a émis un son guttural."]],
+["reproach", "ri-PRÔTCH", "reproche", 15, ["She spoke without reproach.", "Elle a parlé sans reproche."]],
+["furnace", "FEUR-nis", "fournaise", 15, ["The room was like a furnace.", "La pièce était une fournaise."]],
+["to overstep", "to Ô-veur-STEP", "dépasser les bornes", 15, ["Don’t overstep your bounds.", "Ne dépasse pas les bornes."]],
+["to levitate", "to LÈ-vi-téït", "léviter", 16, ["The magician seemed to levitate.", "Le magicien semblait léviter."]],
+["smug", "smeug", "suffisant", 16, ["He had a smug smile.", "Il avait un sourire suffisant."]],
+["wide berth", "ouaïd beurth", "large distance", 16, ["Give the dog a wide berth.", "Garde tes distances avec le chien."]],
+["possession", "po-ZÈ-ch’n", "possession", 16, ["He was accused of possession.", "Il a été accusé de possession."]],
+["disquieting", "dis-KOUAÏ-i-ting", "inquiétant", 16, ["It was a disquieting sight.", "C’était un spectacle inquiétant."]],
+["to wrack your brain", "to rak yor bréïn", "se creuser la tête", 16, ["I wracked my brain for an answer.", "Je me suis creusé la tête pour trouver."]],
+["to heed", "to hid", "tenir compte de", 16, ["Heed my warning.", "Tiens compte de mon avertissement."]],
+["to grumble", "to GREUM-b’l", "grogner", 16, ["He grumbled about the weather.", "Il a grogné à propos du temps."]],
+["rags", "ragz", "chiffons", 16, ["She wiped it with rags.", "Elle l’a essuyé avec des chiffons."]],
+["to sizzle", "to SI-z’l", "grésiller", 16, ["The pan sizzled.", "La poêle grésillait."]],
+["to sanitize", "to SA-ni-taïz", "désinfecter", 17, ["Sanitize your hands.", "Désinfecte-toi les mains."]],
+["caked-on", "kéïkt-on", "incrusté", 17, ["The pan had caked-on grease.", "La poêle avait de la graisse incrustée."]],
+["stovetop", "STÔV-top", "plaque de cuisson", 17, ["Clean the stovetop.", "Nettoie la plaque de cuisson."]],
+["to sauté", "to sô-TÉÏ", "faire sauter", 17, ["Sauté the onions.", "Fais sauter les oignons."]],
+["to simmer", "to SI-meur", "mijoter", 17, ["Let it simmer.", "Laisse mijoter."]],
+["shrewd", "chroud", "perspicace", 17, ["She is a shrewd businesswoman.", "C’est une femme d’affaires avisée."]],
+["con artist", "kon AR-tist", "arnaqueur", 17, ["He was a con artist.", "C’était un arnaqueur."]],
+["to seize", "to siz", "saisir, s’emparer de", 17, ["They seized the property.", "Ils ont saisi la propriété."]],
+["rickety", "RI-ki-ti", "branlant", 17, ["The rickety chair collapsed.", "La chaise branlante s’est écroulée."]],
+["to plunge", "to pleundj", "plonger", 17, ["The room was plunged into darkness.", "La pièce a été plongée dans l’obscurité."]],
+["sinister", "SI-nis-teur", "sinistre", 17, ["It was a sinister place.", "C’était un endroit sinistre."]],
+["lantern", "LAN-teurn", "lanterne", 18, ["He carried a lantern.", "Il portait une lanterne."]],
+["thicket", "THI-kit", "fourré", 18, ["A deer hid in the thicket.", "Un cerf se cachait dans le fourré."]],
+["travesty", "TRA-vis-ti", "parodie, injustice", 18, ["The trial was a travesty.", "Le procès était une parodie de justice."]],
+["displeasure", "dis-PLÈ-jeur", "mécontentement", 18, ["He showed his displeasure.", "Il a montré son mécontentement."]],
+["whereabouts", "OUÈR-a-baouts", "lieu où l’on se trouve", 18, ["Nobody knew his whereabouts.", "Personne ne savait où il était."]],
+["to consort with", "to kon-SORT ouidh", "fréquenter (mal vu)", 18, ["He consorted with criminals.", "Il fréquentait des criminels."]],
+["hex", "hèks", "sortilège", 18, ["The witch cast a hex.", "La sorcière a jeté un sort."]],
+["absurd", "ab-SEURD", "absurde", 18, ["That’s an absurd idea.", "C’est une idée absurde."]],
+["to scald", "to skold", "ébouillanter", 18, ["The steam scalded his hand.", "La vapeur lui a ébouillanté la main."]],
+["noble", "NÔ-b’l", "noble", 18, ["He is a noble man.", "C’est un homme noble."]],
+["verily", "VÈ-ri-li", "en vérité (ancien)", 18, ["Verily, I say unto you.", "En vérité, je vous le dis."]],
+["fable", "FÉÏ-b’l", "fable", 18, ["It’s just a fable.", "Ce n’est qu’une fable."]],
+["toil", "toïl", "labeur", 18, ["He rested after his toil.", "Il s’est reposé après son labeur."]],
+["auburn", "O-beurn", "auburn, brun roux", 19, ["She has auburn hair.", "Elle a des cheveux auburn."]],
+["nippy", "NI-pi", "frisquet", 19, ["It’s nippy this morning.", "Il fait frisquet ce matin."]],
+["prone to", "prôn tou", "enclin à", 19, ["The house is prone to drafts.", "La maison est sujette aux courants d’air."]],
+["atypical", "éï-TI-pi-k’l", "atypique", 19, ["It’s atypical behavior.", "C’est un comportement atypique."]],
+["whimper", "OUIM-peur", "gémissement", 19, ["The puppy let out a whimper.", "Le chiot a poussé un gémissement."]],
+["to escalate", "to ÈS-ka-léït", "s’intensifier", 19, ["The argument escalated.", "La dispute s’est envenimée."]],
+["anguished", "ANG-gouicht", "angoissé", 19, ["She gave an anguished cry.", "Elle a poussé un cri angoissé."]],
+["hallucination", "ha-lou-si-NÉÏ-ch’n", "hallucination", 19, ["It was just a hallucination.", "Ce n’était qu’une hallucination."]],
+["admonition", "ad-mo-NI-ch’n", "avertissement", 19, ["I ignored his admonition.", "J’ai ignoré son avertissement."]],
+["to disregard", "to dis-ri-GARD", "ignorer", 19, ["Don’t disregard the warning.", "N’ignore pas l’avertissement."]],
+["confines", "KON-faïnz", "limites, enceinte", 19, ["Stay within the confines of the room.", "Reste dans les limites de la pièce."]],
+["nigh", "naï", "presque (ancien)", 20, ["The end is nigh.", "La fin est proche."]],
+["yestermorn", "YÈS-teur-morn", "hier matin (ancien)", 20, ["I saw her yestermorn.", "Je l’ai vue hier matin."]],
+["to abate", "to a-BÉÏT", "diminuer", 20, ["The storm abated.", "La tempête s’est apaisée."]],
+["to deem", "to dim", "juger, estimer", 20, ["The plan was deemed unsafe.", "Le plan a été jugé dangereux."]],
+["to bewitch", "to bi-OUITCH", "ensorceler", 20, ["She seemed to bewitch him.", "Elle semblait l’ensorceler."]],
+["eccentric", "ik-SEN-trik", "excentrique", 20, ["He is an eccentric old man.", "C’est un vieil homme excentrique."]],
+["frenzy", "FRÈN-zi", "frénésie", 20, ["The crowd was in a frenzy.", "La foule était en pleine frénésie."]],
+["jailhouse", "DJÉÏL-haous", "prison (petite)", 20, ["He spent the night in the jailhouse.", "Il a passé la nuit à la prison."]],
+["swift", "souift", "rapide", 20, ["It was a swift decision.", "C’était une décision rapide."]],
+["innocence", "I-no-sens", "innocence", 20, ["He proved his innocence.", "Il a prouvé son innocence."]],
+["chandelier", "chan-de-LIR", "lustre", 21, ["A chandelier hung above us.", "Un lustre pendait au-dessus de nous."]],
+["splinter", "SPLIN-teur", "écharde", 21, ["I got a splinter in my finger.", "J’ai une écharde dans le doigt."]],
+["stench", "stentch", "puanteur", 21, ["The stench was unbearable.", "La puanteur était insupportable."]],
+["daunting", "DON-ting", "intimidant", 21, ["It’s a daunting task.", "C’est une tâche intimidante."]],
+["railing", "RÉÏ-ling", "rampe", 21, ["Hold the railing.", "Tiens la rampe."]],
+["to topple", "to TO-p’l", "basculer, renverser", 21, ["The tower toppled.", "La tour s’est écroulée."]],
+["reassured", "ri-a-CHOURD", "rassuré", 21, ["I felt reassured.", "Je me suis senti rassuré."]],
+["adjacent", "a-DJÉÏ-sent", "adjacent", 22, ["The office is adjacent to the bank.", "Le bureau est à côté de la banque."]],
+["to incarcerate", "to in-KAR-se-réït", "emprisonner", 22, ["They incarcerated him for ten years.", "Ils l’ont emprisonné dix ans."]],
+["comely", "KEUM-li", "avenant (ancien)", 22, ["She was a comely young woman.", "C’était une jeune femme avenante."]],
+["wispy", "OUIS-pi", "clairsemé, fin", 22, ["He has wispy white hair.", "Il a des cheveux blancs clairsemés."]],
+["to mete out", "to mit aout", "infliger (une sanction)", 22, ["The judge meted out punishment.", "Le juge a infligé une sanction."]],
+["stockades", "sto-KÉÏDZ", "pilori, palissade", 22, ["The prisoner was put in the stockades.", "Le prisonnier a été mis au pilori."]],
+["transgression", "trans-GRÈ-ch’n", "infraction", 22, ["It was a minor transgression.", "C’était une infraction mineure."]],
+["appraisingly", "a-PRÉÏ-zing-li", "d’un œil évaluateur", 22, ["He looked at her appraisingly.", "Il l’a regardée d’un œil évaluateur."]],
+["beady", "BI-di", "petit et brillant (yeux)", 22, ["The bird had beady eyes.", "L’oiseau avait de petits yeux brillants."]],
+["shackles", "CHA-k’lz", "fers, entraves", 22, ["The prisoner wore shackles.", "Le prisonnier portait des fers."]],
+["to gawk", "to gok", "regarder bouche bée", 22, ["Don’t gawk at strangers.", "Ne reluque pas les inconnus."]],
+["knave", "néïv", "vaurien (ancien)", 22, ["The knave fled the village.", "Le vaurien a fui le village."]],
+["tattered", "TA-teurd", "en lambeaux", 22, ["He wore a tattered shirt.", "Il portait une chemise en lambeaux."]],
+["melancholy", "MÈ-lan-ko-li", "mélancolie", 22, ["A melancholy tune played.", "Un air mélancolique résonnait."]],
+["wretched", "RÈ-tchid", "misérable", 22, ["It was a wretched place.", "C’était un endroit misérable."]],
+["periphery", "pe-RI-fe-ri", "périphérie", 22, ["They lived on the periphery of town.", "Ils vivaient à la périphérie de la ville."]],
+["nerve-racking", "NEURV-rak-ing", "éprouvant pour les nerfs", 24, ["It was a nerve-racking wait.", "L’attente était éprouvante."]],
+["to dab", "to dab", "tamponner", 24, ["She dabbed her eyes.", "Elle s’est tamponné les yeux."]],
+["suitor", "SIOU-teur", "prétendant", 24, ["She had many suitors.", "Elle avait beaucoup de prétendants."]],
+["to worm your way", "to oueurm yor ouéï", "s’insinuer", 24, ["He wormed his way into the group.", "Il s’est insinué dans le groupe."]],
+["besotted", "bi-SO-tid", "entiché", 24, ["He is besotted with her.", "Il est entiché d’elle."]],
+["to graze", "to gréïz", "effleurer, brouter", 24, ["The ball grazed his arm.", "Le ballon a effleuré son bras."]],
+["burnished", "BEUR-nicht", "poli, bruni", 24, ["The bronze was burnished.", "Le bronze était poli."]],
+["windshield", "OUIND-chiild", "pare-brise", 24, ["The windshield is cracked.", "Le pare-brise est fissuré."]],
+["to redeem yourself", "to ri-DIM yor-SELF", "se racheter", 24, ["He redeemed himself with a good result.", "Il s’est racheté avec un bon résultat."]],
+["velvety", "VÈL-vi-ti", "velouté", 25, ["She has a velvety voice.", "Elle a une voix veloutée."]],
+["scandalized", "SKAN-da-laïzd", "scandalisé", 25, ["He looked scandalized.", "Il avait l’air scandalisé."]],
+["brim", "brim", "bord (d’un chapeau)", 25, ["The hat has a wide brim.", "Le chapeau a un large bord."]],
+["checkered", "TCHÈ-keurd", "à damier", 25, ["The floor is checkered.", "Le sol est à damier."]],
+["mass hysteria", "mas his-TÈ-ri-a", "hystérie collective", 25, ["Rumors caused mass hysteria.", "Les rumeurs ont provoqué une hystérie collective."]],
+["to snowball", "to SNÔ-bol", "faire boule de neige", 25, ["The problem snowballed.", "Le problème a fait boule de neige."]],
+["to flail", "to fléïl", "s’agiter dans tous les sens", 25, ["He flailed his arms.", "Il agitait les bras dans tous les sens."]],
+["seizures", "SI-jeurz", "crises (épileptiques)", 25, ["He suffers from seizures.", "Il souffre de crises."]],
+["flatly", "FLAT-li", "platement, catégoriquement", 25, ["He flatly refused.", "Il a refusé catégoriquement."]],
+["afflicted", "a-FLIK-tid", "atteint", 25, ["She is afflicted with a cough.", "Elle est atteinte d’une toux."]],
+["blindfolded", "BLAÏND-fôl-did", "les yeux bandés", 25, ["They were blindfolded.", "Ils avaient les yeux bandés."]],
+["to catalog", "to KA-ta-log", "cataloguer", 25, ["We catalog every item.", "Nous cataloguons chaque objet."]],
+["conspiracy theories", "kons-PI-ra-si THI-o-riz", "théories du complot", 25, ["He believes in conspiracy theories.", "Il croit aux théories du complot."]],
+["dreary", "DRI-ri", "morne", 26, ["It was a dreary day.", "C’était un jour morne."]],
+["to dampen", "to DAM-p’n", "atténuer, humidifier", 26, ["Nothing could dampen his joy.", "Rien ne pouvait atténuer sa joie."]],
+["assertions", "a-SEUR-ch’nz", "affirmations", 26, ["His assertions are false.", "Ses affirmations sont fausses."]],
+["to discern", "to di-SEURN", "discerner", 26, ["I couldn’t discern his face.", "Je n’arrivais pas à distinguer son visage."]],
+["to loom", "to loum", "se profiler", 26, ["Dark clouds loomed overhead.", "De sombres nuages se profilaient."]],
+["to contest", "to kon-TEST", "contester", 26, ["They contested the result.", "Ils ont contesté le résultat."]],
+["deception", "di-SEP-ch’n", "tromperie", 26, ["The deception was discovered.", "La tromperie a été découverte."]],
+["gossip", "GO-sip", "commère, ragot", 26, ["She loves gossip.", "Elle adore les ragots."]],
+["populace", "PO-pyou-lis", "population", 27, ["The populace was angry.", "La population était en colère."]],
+["optimum", "OP-ti-meum", "optimal", 27, ["It’s the optimum temperature.", "C’est la température optimale."]],
+["to falter", "to FOL-teur", "faiblir, hésiter", 27, ["His voice faltered.", "Sa voix a faibli."]],
+["hushed", "heucht", "étouffé, silencieux", 27, ["They spoke in hushed voices.", "Ils parlaient à voix basse."]],
+["jeers", "djirz", "huées", 27, ["The crowd answered with jeers.", "La foule a répondu par des huées."]],
+["to rein in", "to réïn in", "tenir en bride", 27, ["Rein in your temper.", "Maîtrise ton tempérament."]],
+["hoarse", "hors", "enroué", 27, ["I’m hoarse from shouting.", "Je suis enroué d’avoir crié."]],
+["death warrant", "dèth OUO-rent", "arrêt de mort", 27, ["He signed the death warrant.", "Il a signé l’arrêt de mort."]],
+["to pelt", "to pèlt", "bombarder (de projectiles)", 27, ["They pelted the car with snowballs.", "Ils ont bombardé la voiture de boules de neige."]],
+["to appeal to", "to a-PIL tou", "faire appel à", 27, ["He appealed to their kindness.", "Il a fait appel à leur bonté."]]
+];
+var state={filter:"all",frFirst:false,shuffled:false,order:ordAll()};
+var grid=document.getElementById("grid"),filters=document.getElementById("filters"),count=document.getElementById("count");
+
+function faceHTML(cls,suit,main,sub,tag,rank){
+  var s=SUITS[suit],r=s.red?" red":"";
+  var corner='<span class="corner'+r+' ';
+  var c=corner+'tl"><span>'+rank+'</span><small>'+s.sym+'</small></span>'+corner+'br"><span>'+rank+'</span><small>'+s.sym+'</small></span>';
+  return '<span class="face '+cls+'">'+c+'<span class="pip'+r+'">'+s.sym+'</span><span><span class="word">'+main+'</span>'+
+    (sub?'<span class="pron">'+sub+'</span>':'')+(tag?'<span class="tag">'+tag+'</span>':'')+'</span></span>';
+}
+function render(){
+  var html="",n=0,last=0;
+  state.order.forEach(function(i){
+    var d=DATA[i];
+    if(state.filter!=="all"&&String(d[3])!==state.filter)return;if(state.ess&&!ESS[d[0]])return;if(state.due&&!isDue(i))return;
+    n++;
+    if(state.filter==="all"&&!state.shuffled&&d[3]!==last){last=d[3];html+='<h2 class="chap">Chapitre '+d[3]+' <button class="chip dn" type="button" data-ch="'+d[3]+'" aria-pressed="'+(!!ST.done[d[3]])+'">'+(ST.done[d[3]]?"✓ lu":"Marquer comme lu")+'</button></h2>';}
+    var exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]-1)%4],tag="Chapitre "+d[3],rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
+    var inner=state.frFirst?faceHTML("front",su,d[2],"",tag,rank)+faceHTML("back",su,d[0],d[1],exTag,rank)
+      :faceHTML("front",su,d[0],d[1],tag,rank)+faceHTML("back",su,d[2],d[0],exTag,rank);
+    html+='<div class="cw '+cls+'"><button class="card" type="button" aria-pressed="false" aria-label="Carte '+d[0]+'">'+
+      '<span class="in">'+inner+'</span></button><button class="spk" type="button" data-i="'+i+'" aria-label="Écouter '+d[0]+'">🔊</button><button class="kn" type="button" data-a="1" data-i="'+i+'" aria-label="Je sais">✓</button><button class="kn no" type="button" data-a="0" data-i="'+i+'" aria-label="À revoir">✗</button></div>';
+  });
+  grid.innerHTML=html;
+  count.textContent=n+" cartes";stats();
+}
+function buildFilters(){
+  var h='<select id="fsel" class="chip" aria-label="Chapitre"><option value="all">Tous les chapitres</option>';
+  for(var c=1;c<=84;c++)h+='<option value="'+c+'">Chapitre '+c+'</option>';
+  h+='</select><button class="chip" type="button" id="fprev" aria-label="Chapitre précédent">◀</button><button class="chip" type="button" id="fnext" aria-label="Chapitre suivant">▶</button>';
+  filters.innerHTML=h;
+  document.getElementById("fsel").value=state.filter;
+}
+filters.addEventListener("change",function(e){
+  if(e.target.id==="fsel"){state.filter=e.target.value;render()}
+});
+filters.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var n=state.filter==="all"?0:+state.filter;
+  if(b.id==="fnext")n=Math.min(84,n+1);
+  else if(b.id==="fprev")n=Math.max(0,n-1);
+  else return;
+  state.filter=n===0?"all":String(n);
+  document.getElementById("fsel").value=state.filter;render();
+});
+grid.addEventListener("click",function(e){
+  var c=e.target.closest(".card");if(!c)return;
+  var on=c.classList.toggle("flipped");c.setAttribute("aria-pressed",on);
+  if(autoSound)speak(DATA[c.parentNode.querySelector(".spk").dataset.i][0]);
+});
+document.getElementById("shuffle").addEventListener("click",function(){
+  var o=state.order;
+  state.shuffled=true;for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}
+  render();
+});
+document.getElementById("mode").addEventListener("click",function(){
+  state.frFirst=!state.frFirst;this.setAttribute("aria-pressed",state.frFirst);
+  this.textContent=state.frFirst?"Voir l’anglais d’abord":"Voir le français d’abord";render();
+});
+document.getElementById("reset").addEventListener("click",function(){state.shuffled=false;state.order=ordAll();render();});
+var autoSound=true,canSpeak="speechSynthesis" in window;
+if(!canSpeak)document.body.classList.add("nosound");
+function speak(text){
+  if(!canSpeak)return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    var ac=document.getElementById("vacc").value;u.lang=ac;u.rate=+document.getElementById("vrate").value;
+    var v=speechSynthesis.getVoices().filter(function(x){return x.lang.replace("_","-")===ac});
+    if(v.length)u.voice=v[0];
+    speechSynthesis.speak(u);
+  }catch(err){}
+}
+grid.addEventListener("click",function(e){
+  var b=e.target.closest(".spk");
+  if(b)speak(DATA[b.dataset.i][0]);
+});
+document.getElementById("auto").addEventListener("click",function(){
+  autoSound=!autoSound;this.setAttribute("aria-pressed",autoSound);
+});
+
+var GR=[["1. Le prétérit (action passée terminée)", "Pour une action finie dans le passé. Verbes réguliers : on ajoute -ed (walk → walked). Verbes irréguliers : à apprendre par cœur, comme dig → dug, steal → stole, run → ran, fall → fell, find → found, take → took, bite → bit, drink → drank, go → went, give → gave.", [["She dug a deep hole.", "Elle a creusé un trou profond."], ["We found an old key.", "Nous avons trouvé une vieille clé."], ["He walked home alone.", "Il est rentré à pied, seul."]]], ["2. Questions et négations : do, does, did", "On utilise do / does au présent et did au passé, suivis du verbe sans « to ». Au passé, le verbe ne prend plus de -ed : did marque déjà le passé.", [["Do you like onions?", "Aimes-tu les oignons ?"], ["He doesn’t drink coffee.", "Il ne boit pas de café."], ["Did they open the box?", "Ont-ils ouvert la boîte ?"], ["We didn’t know the answer.", "Nous ne connaissions pas la réponse."]]], ["3. Le présent progressif : be + -ing", "Pour une action en train de se dérouler maintenant. On conjugue be (am, is, are) et on ajoute -ing au verbe.", [["I am reading a book.", "Je suis en train de lire un livre."], ["They are digging in the sun.", "Ils creusent sous le soleil."], ["It isn’t raining today.", "Il ne pleut pas aujourd’hui."]]], ["4. There is / there are", "Pour dire qu’il y a quelque chose. There is + singulier, there are + pluriel. Au passé : there was / there were. Dans les négations, on emploie souvent any.", [["There is a lake near here.", "Il y a un lac près d’ici."], ["There are two beds in the tent.", "Il y a deux lits dans la tente."], ["There wasn’t any water.", "Il n’y avait pas d’eau."]]], ["5. Used to : une habitude passée", "used to + verbe : quelque chose qui se faisait ou existait avant, mais plus maintenant. Ça se prononce « youst tou ». Attention : be used to + -ing veut dire « être habitué à ».", [["I used to play soccer.", "Avant, je jouais au foot."], ["There used to be a bakery here.", "Il y avait une boulangerie ici."], ["She is used to waking up early.", "Elle est habituée à se lever tôt."]]], ["6. Comparatif et superlatif", "Adjectif court : -er than et the -est (hot → hotter → the hottest ; on double la consonne). Adjectif long : more … than et the most …. Irréguliers : good → better → the best, bad → worse → the worst.", [["This hole is deeper than that one.", "Ce trou est plus profond que celui-là."], ["It is the most difficult exercise.", "C’est l’exercice le plus difficile."], ["Her English is better than mine.", "Son anglais est meilleur que le mien."]]], ["7. Les verbes modaux", "can, must, should, may, will sont suivis du verbe sans « to ». must = obligation forte ; have to = obligation qui vient d’ailleurs ; should = conseil ; mustn’t = interdit ; don’t have to = pas obligé (ce n’est pas un interdit).", [["You should drink more water.", "Tu devrais boire plus d’eau."], ["You mustn’t touch it.", "Tu ne dois pas y toucher."], ["We don’t have to leave early.", "Nous ne sommes pas obligés de partir tôt."]]], ["8. Verbe + to… ou verbe + -ing", "Avec want, decide, hope, need : on met to + verbe. Avec enjoy, keep, finish, avoid : on met le verbe en -ing. Ces listes s’apprennent peu à peu avec l’habitude.", [["I want to learn English.", "Je veux apprendre l’anglais."], ["She enjoys reading.", "Elle aime lire."], ["They kept walking.", "Ils ont continué à marcher."], ["He decided to stay.", "Il a décidé de rester."]]], ["9. Le passif : be + participe passé", "Pour parler de ce qui arrive à quelqu’un ou à quelque chose, sans insister sur qui agit. On met be au bon temps, puis le participe passé. Pour dire par qui : by.", [["The box was found by a boy.", "La boîte a été trouvée par un garçon."], ["The shoes were stolen.", "Les chaussures ont été volées."], ["English is spoken here.", "On parle anglais ici."]]], ["10. Le present perfect : have / has + participe passé", "Pour lier le passé au présent : une expérience (ever, never), un résultat actuel, ou une durée avec for / since. On ne l’emploie pas avec une date passée précise (yesterday, in 2010).", [["I have lost my keys.", "J’ai perdu mes clés (et je ne les ai pas)."], ["Have you ever seen a rattlesnake?", "As-tu déjà vu un serpent à sonnette ?"], ["She has lived here for three years.", "Elle habite ici depuis trois ans."]]], ["11. Les phrases avec « if »", "If + présent → will + verbe : une situation réelle ou possible. If + passé → would + verbe : une situation imaginaire ou peu probable.", [["If it rains, we will stay home.", "S’il pleut, nous resterons à la maison."], ["If I had a boat, I would cross the lake.", "Si j’avais un bateau, je traverserais le lac."]]], ["12. L’anglais parlé (dialogues du livre)", "Dans les dialogues, les personnages parlent de façon familière. À comprendre, mais à éviter à l’écrit formel : ain’t (= isn’t, aren’t, haven’t…), gonna (= going to), wanna (= want to), gotta (= have got to), ’cause (= because).", [["I ain’t scared.", "J’ai pas peur."], ["I’m gonna sleep.", "Je vais dormir."], ["You gotta try it.", "Faut que tu essaies."]]]];
+document.getElementById("gr").innerHTML=GR.map(function(g){
+  return '<details><summary>'+g[0]+'</summary><p class="gt">'+g[1]+'</p><ul>'+
+    g[2].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("")+'</ul></details>';
+}).join("");
+
+var VB=[["be", "was / were", "been", "être"], ["become", "became", "become", "devenir"], ["begin", "began", "begun", "commencer"], ["bite", "bit", "bitten", "mordre"], ["break", "broke", "broken", "casser"], ["bring", "brought", "brought", "apporter"], ["buy", "bought", "bought", "acheter"], ["catch", "caught", "caught", "attraper"], ["choose", "chose", "chosen", "choisir"], ["come", "came", "come", "venir"], ["cost", "cost", "cost", "coûter"], ["cut", "cut", "cut", "couper"], ["dig", "dug", "dug", "creuser"], ["do", "did", "done", "faire"], ["draw", "drew", "drawn", "dessiner"], ["drink", "drank", "drunk", "boire"], ["drive", "drove", "driven", "conduire"], ["eat", "ate", "eaten", "manger"], ["fall", "fell", "fallen", "tomber"], ["feed", "fed", "fed", "nourrir"], ["feel", "felt", "felt", "ressentir"], ["fight", "fought", "fought", "se battre"], ["find", "found", "found", "trouver"], ["fly", "flew", "flown", "voler (dans les airs)"], ["forget", "forgot", "forgotten", "oublier"], ["get", "got", "got / gotten", "obtenir, devenir"], ["give", "gave", "given", "donner"], ["go", "went", "gone", "aller"], ["grow", "grew", "grown", "grandir, pousser"], ["hang", "hung", "hung", "accrocher, pendre"], ["have", "had", "had", "avoir"], ["hear", "heard", "heard", "entendre"], ["hide", "hid", "hidden", "cacher"], ["hit", "hit", "hit", "frapper"], ["hold", "held", "held", "tenir"], ["hurt", "hurt", "hurt", "faire mal"], ["keep", "kept", "kept", "garder"], ["know", "knew", "known", "savoir, connaître"], ["lead", "led", "led", "mener"], ["leave", "left", "left", "partir, laisser"], ["let", "let", "let", "laisser, permettre"], ["lie", "lay", "lain", "être allongé"], ["lose", "lost", "lost", "perdre"], ["make", "made", "made", "faire, fabriquer"], ["meet", "met", "met", "rencontrer"], ["pay", "paid", "paid", "payer"], ["put", "put", "put", "mettre"], ["read", "read", "read", "lire (passé : se dit « rèd »)"], ["ride", "rode", "ridden", "monter (cheval, vélo)"], ["run", "ran", "run", "courir"], ["say", "said", "said", "dire"], ["see", "saw", "seen", "voir"], ["send", "sent", "sent", "envoyer"], ["shake", "shook", "shaken", "secouer"], ["shoot", "shot", "shot", "tirer (arme)"], ["shut", "shut", "shut", "fermer"], ["sing", "sang", "sung", "chanter"], ["sit", "sat", "sat", "s’asseoir"], ["sleep", "slept", "slept", "dormir"], ["slide", "slid", "slid", "glisser"], ["speak", "spoke", "spoken", "parler"], ["spend", "spent", "spent", "dépenser, passer (du temps)"], ["spit", "spat", "spat", "cracher"], ["stand", "stood", "stood", "se tenir debout"], ["steal", "stole", "stolen", "voler (dérober)"], ["strike", "struck", "struck", "frapper"], ["swim", "swam", "swum", "nager"], ["take", "took", "taken", "prendre"], ["teach", "taught", "taught", "enseigner"], ["tear", "tore", "torn", "déchirer"], ["tell", "told", "told", "dire, raconter"], ["think", "thought", "thought", "penser"], ["throw", "threw", "thrown", "jeter, lancer"], ["wake", "woke", "woken", "se réveiller"], ["wear", "wore", "worn", "porter (un vêtement)"], ["win", "won", "won", "gagner"], ["write", "wrote", "written", "écrire"]];
+var GQ=[["Yesterday, he ___ a big hole.", ["dug", "digged", "dig", "has dug"], 0, "dig est irrégulier : dig → dug → dug."], ["___ you like onions?", ["Do", "Does", "Did", "Are"], 0, "Avec you au présent, on utilise do."], ["She ___ drink coffee. (elle ne boit pas)", ["doesn’t", "don’t", "isn’t", "not"], 0, "À la 3e personne du singulier : doesn’t + verbe."], ["They are ___ in the sun.", ["digging", "dig", "dug", "to dig"], 0, "Présent progressif : be + verbe en -ing."], ["There ___ two beds in the tent.", ["are", "is", "am", "be"], 0, "Pluriel (two beds) : there are."], ["I ___ play soccer when I was a kid.", ["used to", "use to", "am used to", "using to"], 0, "used to + verbe : une habitude passée."], ["She is used to ___ up early.", ["waking", "wake", "woke", "to wake"], 0, "be used to + -ing : être habitué à."], ["This hole is ___ than that one.", ["deeper", "more deep", "deepest", "deep"], 0, "Adjectif court : -er than."], ["It is the ___ difficult exercise.", ["most", "more", "much", "very"], 0, "Superlatif d’un adjectif long : the most + adjectif."], ["Her English is ___ than mine.", ["better", "gooder", "more good", "best"], 0, "Comparatif irrégulier : good → better."], ["You ___ touch it! (c’est interdit)", ["mustn’t", "don’t have to", "should", "can"], 0, "mustn’t exprime l’interdiction."], ["We ___ leave early. (rien ne nous y oblige)", ["don’t have to", "mustn’t", "can’t", "shouldn’t"], 0, "don’t have to = pas obligé, ce n’est pas un interdit."], ["I want ___ English.", ["to learn", "learning", "learn", "learned"], 0, "want + to + verbe."], ["She enjoys ___.", ["reading", "to read", "read", "reads"], 0, "enjoy + verbe en -ing."], ["The shoes ___ stolen.", ["were", "was", "did", "have"], 0, "Passif au passé avec un pluriel : were + participe passé."], ["English ___ here. (on parle anglais ici)", ["is spoken", "speaks", "is speaking", "spoken"], 0, "Passif au présent : is + participe passé."], ["I ___ lost my keys.", ["have", "am", "did", "was"], 0, "Present perfect : have + participe passé."], ["Have you ___ seen a rattlesnake?", ["ever", "yesterday", "ago", "last year"], 0, "ever se place avec le present perfect pour une expérience."], ["She has lived here ___ three years.", ["for", "since", "ago", "in"], 0, "for + durée ; since + point de départ."], ["If it rains, we ___ stay home.", ["will", "would", "are", "did"], 0, "If + présent → will + verbe."], ["If I had a boat, I ___ cross the lake.", ["would", "will", "did", "am"], 0, "If + passé → would + verbe."], ["I ___ scared. (familier : je ne suis pas)", ["ain’t", "don’t", "doesn’t", "haven’t"], 0, "ain’t remplace isn’t, aren’t ou am not dans la langue familière."], ["Did they ___ the box?", ["open", "opened", "opening", "opens"], 0, "Après did, le verbe reste à l’infinitif sans to."], ["He ___ the truck into a hole.", ["drove", "drived", "driven", "drive"], 0, "drive est irrégulier : drive → drove → driven."]];
+function renderVerbs(){
+  var q=document.getElementById("vs").value.trim().toLowerCase(),n=0,h="";
+  VB.forEach(function(v,i){
+    if(q&&v[0].indexOf(q)<0&&v[3].toLowerCase().indexOf(q)<0)return;
+    n++;h+='<tr><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td><td>'+v[3]+'</td><td><button type="button" data-i="'+i+'" aria-label="Écouter '+v[0]+'">🔊</button></td></tr>';
+  });
+  document.getElementById("vb").innerHTML=h;
+  document.getElementById("vcount").textContent=n+" verbes";
+}
+document.getElementById("vs").addEventListener("input",renderVerbs);
+document.getElementById("vb").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var v=VB[b.dataset.i];speak(v[0]+", "+v[1].replace(" / ",", ")+", "+v[2].replace(" / ",", "));
+});
+renderVerbs();
+
+var Q={list:[],i:0,score:0,dir:"en",done:false};
+var qbox=document.getElementById("qbox"),qch=document.getElementById("qch"),qmode=document.getElementById("qmode"),qdir=document.getElementById("qdir");
+qch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(84)).map(function(_,k){return '<option value="'+(k+1)+'">Chapitre '+(k+1)+'</option>'}).join("");
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mkOpts(ans,pool){var o=[ans];shuf(pool.slice()).some(function(t){if(o.indexOf(t)<0)o.push(t);return o.length===4});return shuf(o)}
+function startQuiz(){
+  var m=qmode.value,items=[];
+  qch.hidden=["vocab","listen","typing","oral"].indexOf(m)<0;[].forEach.call(document.querySelectorAll(".qstep"),function(x){x.hidden=qch.hidden});qdir.hidden=(m!=="vocab"&&m!=="review"&&m!=="srs");
+  if(m==="vocab"||m==="review"||m==="srs"||m==="listen"||m==="typing"||m==="oral"){
+    var en=(m==="listen"||m==="oral")?true:(m==="typing")?false:Q.dir==="en";
+    var nn=0;var pool=DATA.filter(function(d,i){if(m==="srs")return isDue(i)||(ST.box[i]==null&&nn++<8);if(m==="review")return ST.known[i]===0||ST.miss[i]>0;return (qch.value==="all"||String(d[3])===qch.value)&&(!state.ess||ESS[d[0]])});
+    if(!pool.length){qbox.innerHTML='<p class="qres">Rien à revoir pour le moment</p><p>Reviens plus tard : tes cartes réapparaîtront quand elles seront à réviser, ou marque des cartes avec ✗.</p>';return}
+    items=shuf(pool.slice()).slice(0,10).map(function(d){
+      var ans=en?d[2]:d[0];
+      return {i:DATA.indexOf(d),word:d[0],tag:"Chapitre "+d[3],prompt:en?d[0]:d[2],sub:en?d[1]:"Trouve le mot anglais",ans:ans,
+        opts:mkOpts(ans,DATA.map(function(x){return en?x[2]:x[0]})),say:d[0],expl:d[0]+" = "+d[2],sayFirst:en};
+    });
+  }else if(m==="particles"){
+    var PART=["up","down","out","off","on","in","away","back","over","through","along","around","after","by","with","apart"];
+    var pool2=PV.filter(function(g){var w=g[0].split(" ");if(w.length!==2)return false;var r=g[2].match(new RegExp("\\b"+w[1]+"\\b","gi"));return r&&r.length===1});
+    items=shuf(pool2.slice()).slice(0,10).map(function(g){
+      var w=g[0].split(" ")[1];
+      return {tag:"Particules",prompt:g[2].replace(new RegExp("\\b"+w+"\\b","i"),"___"),sub:"Quelle particule manque ? Indice : "+g[3],ans:w,opts:mkOpts(w,PART),say:g[2],expl:g[0]+" = "+g[1]+". Phrase complète : "+g[2]};
+    });
+  }else if(m==="pv"){
+    items=shuf(PV.slice()).slice(0,10).map(function(g){return {tag:"Verbes à particule",prompt:g[0],sub:"Que veut dire ce verbe ?",ans:g[1],opts:mkOpts(g[1],PV.map(function(x){return x[1]})),say:g[0],expl:g[0]+" = "+g[1]+". Exemple : "+g[2]+" ("+g[3]+")",sayFirst:true}});
+  }else if(m==="idioms"){
+    items=shuf(ID.slice()).slice(0,10).map(function(g){return {tag:"Expressions",prompt:g[0],sub:"Que veut dire cette expression ?",ans:g[1],opts:mkOpts(g[1],ID.map(function(x){return x[1]})),say:g[0],expl:g[0]+" = "+g[1]+". Exemple : "+g[2]+" ("+g[3]+")",sayFirst:true}});
+  }else if(m==="story"){
+    items=shuf(STQ.slice()).slice(0,8).map(function(g){return {tag:"Histoire · chapitre "+g[3],prompt:g[0],sub:"Choisis la bonne réponse.",ans:g[1][0],opts:shuf(g[1].slice()),say:"",expl:g[2]}});
+  }else if(m==="verbs"){
+    items=shuf(VB.slice()).slice(0,10).map(function(v){
+      var pp=Math.random()<.5,ans=pp?v[2]:v[1];
+      return {tag:"Verbes irréguliers",prompt:v[0]+" ("+v[3]+")",sub:pp?"Quel est son participe passé ?":"Quel est son prétérit ?",ans:ans,
+        opts:mkOpts(ans,VB.map(function(x){return pp?x[2]:x[1]})),say:v[0]+", "+v[1].replace(" / ",", ")+", "+v[2].replace(" / ",", "),
+        expl:v[0]+" – "+v[1]+" – "+v[2]};
+    });
+  }else{
+    items=shuf(GQ.slice()).slice(0,10).map(function(g){
+      var ans=g[1][g[2]];
+      return {tag:"Grammaire",prompt:g[0],sub:"Choisis la bonne réponse.",ans:ans,opts:shuf(g[1].slice()),say:"",expl:g[3]};
+    });
+  }
+  items.forEach(function(q){q.mode=m;if(m==="listen"){q.prompt="🔊 ?";q.sub="Écoute et choisis la traduction."}if(m==="oral")q.sub="Dis ce mot à voix haute.";if(m==="typing")q.sub="Écris le mot en anglais."});Q.list=items;Q.i=0;Q.score=0;showQ();
+}
+function showQ(){
+  if(Q.i>=Q.list.length){
+    var n=Q.list.length,m=Q.score>=n*0.8?"Excellent, tu maîtrises ce sujet.":Q.score>=n*0.5?"Bien joué. Refais un quiz pour fixer ce qui t’a échappé.":"Revois les cartes, les verbes ou la grammaire, puis réessaie.";
+    qbox.innerHTML='<p class="qres">'+Q.score+' / '+n+'</p><p>'+m+'</p><button class="qbtn" id="qagain" type="button">Rejouer</button>';
+    return;
+  }
+  var q=Q.list[Q.i];Q.cur=q;Q.done=false;
+  qbox.innerHTML='<p class="qcount">Question '+(Q.i+1)+' sur '+Q.list.length+' · '+q.tag+'</p>'+
+    '<p class="qword">'+q.prompt+'</p><p class="qpron">'+q.sub+'</p>'+
+    q.opts.map(function(o,k){return '<button class="qopt" type="button" data-k="'+k+'">'+o+'</button>'}).join("")+'<div id="qfb"></div>';
+  if(q.mode==="listen"){speak(q.say);qbox.insertAdjacentHTML("beforeend",'<button class="qbtn" id="qreplay" type="button">🔊 Réécouter</button>')}
+  else if(q.mode==="typing"||q.mode==="oral"){
+    [].forEach.call(qbox.querySelectorAll(".qopt"),function(x){x.remove()});
+    document.getElementById("qfb").insertAdjacentHTML("beforebegin",q.mode==="typing"?'<input id="qin" class="qinput" autocomplete="off" autocapitalize="off" aria-label="Ta réponse"><button class="qbtn" id="qcheck" type="button">Valider</button>':'<button class="qbtn" id="qmic" type="button">🎤 Parler</button> <span id="qheard"></span>');
+    var qi=document.getElementById("qin");if(qi){qi.focus();qi.addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("qcheck").click()})}
+  }else if(q.sayFirst&&autoSound)speak(q.say);
+}
+qbox.addEventListener("click",function(e){
+  if(e.target.closest("#qagain")){startQuiz();return}
+  if(e.target.closest("#qreplay")){speak(Q.cur.say);return}
+  if(e.target.closest("#qcheck")&&!Q.done){var v=document.getElementById("qin").value;finish(norm(v)===norm(Q.cur.word));return}
+  if(e.target.closest("#qmic")&&!Q.done){listen();return}
+  if(e.target.closest("#qnext")){Q.i++;showQ();return}
+  var b=e.target.closest(".qopt");if(!b||Q.done)return;
+  Q.done=true;var c=Q.cur,ok=c.opts[b.dataset.k]===c.ans;
+  if(ok)Q.score++;rec(Q.cur,ok);
+  [].forEach.call(qbox.querySelectorAll(".qopt"),function(x){if(c.opts[x.dataset.k]===c.ans)x.classList.add("ok")});
+  if(!ok)b.classList.add("no");
+  document.getElementById("qfb").innerHTML='<p><b>'+(ok?"Bravo !":"Pas tout à fait.")+'</b> '+c.expl+'</p><button class="qbtn" id="qnext" type="button">'+(Q.i+1>=Q.list.length?"Voir le score":"Question suivante")+'</button>';
+  if(c.say)speak(c.say);
+});
+document.getElementById("qstart").addEventListener("click",startQuiz);
+qch.addEventListener("change",startQuiz);
+qmode.addEventListener("change",startQuiz);
+document.getElementById("qdir").addEventListener("click",function(){
+  Q.dir=Q.dir==="en"?"fr":"en";this.setAttribute("aria-pressed",Q.dir==="fr");
+  this.textContent=Q.dir==="en"?"Anglais → français":"Français → anglais";startQuiz();
+});
+var VIEWS={cards:"v-cards",quiz:"v-quiz",verbs:"v-verbs",pairs:"v-pairs",story:"v-story",idioms:"v-idioms",pv:"v-pv",gram:"v-gram"};
+document.getElementById("tabs").addEventListener("change",function(){
+  var v=this.value;
+  Object.keys(VIEWS).forEach(function(k){document.getElementById(VIEWS[k]).hidden=(k!==v)});
+  if(v==="quiz")startQuiz();
+  if(v==="pairs")newPairs();
+  window.scrollTo(0,0);
+});
+
+var STQ=[["Pourquoi Julia revient-elle à Pemberton ?", ["Elle est sans emploi et sans logement, et sa grand-mère décline", "Elle a gagné un voyage", "Elle veut vendre la maison", "Elle a été invitée à un mariage"], "Julia vient aider sa grand-mère Gram, car elle a perdu son emploi et son appartement.", 1], ["Comment Gram appelle-t-elle Julia en la voyant ?", ["Ethel", "Barbara", "Caroline", "Molly"], "Gram la prend d’abord pour sa sœur Ethel, puis pour d’autres personnes.", 1], ["À quoi servent les « witches’ stairs » ?", ["À éloigner les sorcières selon la légende", "À monter plus vite", "À cacher un coffre", "À décorer le grenier"], "Ces marches irrégulières étaient censées empêcher les sorcières de monter.", 1], ["Que cache Caroline à son mari Archie ?", ["Qu’elle n’est pas enceinte", "Qu’elle a perdu son cheval", "Qu’elle a vendu ses peignes", "Qu’elle veut quitter la maison"], "Elle prétend attendre un enfant pour le rendre heureux.", 2], ["Qui est Hitty Atkins ?", ["Une vieille marchande guérisseuse, amie de Caroline", "La servante de Caroline", "Une voisine de Julia", "La sœur d’Archie"], "Hitty vend des herbes au marché et donne des remèdes à Caroline.", 6], ["Que veut acheter le musée de Woodhaven ?", ["Pemberton, la maison de la famille", "Les peintures du salon", "Le cheval de Caroline", "Le jardin de Mick"], "Le musée veut racheter Pemberton et construire une extension.", 5], ["Que conseille Ethel à Julia avant la nuit ?", ["De verrouiller sa porte", "De dormir au salon", "D’allumer toutes les lumières", "D’appeler la police"], "Ethel insiste pour que Julia reste dans sa chambre, porte fermée à clé.", 8], ["Depuis quand Julia a-t-elle une mèche blanche sur la tempe ?", ["Depuis ses neuf ans", "Depuis son mariage", "Depuis l’an dernier", "Depuis sa naissance"], "Elle l’a depuis la nuit où elle a entendu une voix lui murmurer « see ».", 8], ["Que dit Gram des bruits entendus la nuit ?", ["Que c’était Caroline, la sorcière", "Que c’était un voisin", "Que c’était le vent", "Que c’était un rêve"], "Gram affirme que ce n’était pas un rêve, mais Caroline.", 10], ["Qui est Henry Ziegler ?", ["Le conservateur du musée de Woodhaven", "Un voisin de Pemberton", "Le père de Julia", "Un médecin"], "Henry veut que le musée achète Pemberton et invite Julia à dîner.", 14], ["Que fait Molly malgré l’ordre de Caroline au chapitre 11 ?", ["Elle ramène le docteur Shaylor", "Elle part au marché", "Elle cuisine un potage", "Elle avertit Archie"], "Au lieu d’apporter du bouillon, Molly va chercher le médecin.", 12], ["Comment Caroline aide-t-elle Judith ?", ["Elle la rafraîchit avec des linges mouillés", "Elle lui donne de l’alcool", "Elle la saigne", "Elle appelle le pasteur"], "Elle suit les conseils de Hitty pour faire baisser la fièvre.", 16], ["Qui Caroline croise-t-elle dans les bois la nuit au chapitre 18 ?", ["Son mari Archie", "Le docteur Shaylor", "Molly", "Hitty"], "La silhouette qui l’effraie est celle d’Archie, inquiet de ne pas la trouver.", 18], ["De quoi Hitty Atkins est-elle accusée ?", ["De sorcellerie", "De vol", "De mensonge", "D’incendie"], "Elle a été arrêtée pour sorcellerie après avoir été trouvée au cimetière.", 18], ["À quelle heure l’horloge s’arrête-t-elle chaque nuit ?", ["À 3 h 41", "À minuit", "À 5 h 00", "À 3 h 14"], "Mick explique que l’horloge s’arrête à 3 h 41 toutes les nuits.", 21], ["Qui est arrêté au chapitre 22 et surnommé le Night Reaper ?", ["Jonas Reeve", "Elias Fenn", "Hiram Hatch", "Oliver Strickland"], "Le shérif ramène Jonas Reeve enchaîné sur la place.", 22], ["Qu’est-ce que Henry admire le plus chez Julia en arrivant à Pemberton ?", ["Le heurtoir de la porte", "Sa robe", "Sa voiture", "La cuisine"], "Il est « entiché » du heurtoir en forme d’ours.", 24], ["Quelle explication Henry donne-t-il aux crises des jeunes filles de Salem ?", ["Une hystérie collective ou le pouvoir de la suggestion", "Une vraie sorcellerie", "Une maladie contagieuse", "Un empoisonnement volontaire"], "Il pense que c’était dans leur tête et que le groupe s’est emballé.", 25]],SUM=[[1, "Le prologue présente Caroline, une femme de 1692 qui pressent sa mort prochaine. Au présent, Julia, 27 ans, au chômage et sans logement, arrive à Pemberton, la vieille maison de sa grand-mère. Elle y retrouve Mick, le gardien âgé, sa grand-mère Letty qui la confond avec d’autres personnes, et découvre les étranges escaliers « anti-sorcières » qui mènent au grenier."], [2, "En 1692, Caroline, épouse d’un riche marchand nommé Archie, lui annonce qu’elle attend un enfant, alors que ce n’est pas vrai. Un meurtrier surnommé le Night Reaper terrorise la ville, et Archie s’inquiète pour elle."], [3, "Caroline accueille un chat noir, Gideon. Sa servante Molly lui révèle qu’elle sait qu’elle n’est pas enceinte et laisse entendre qu’elle pourrait le dire à Archie."], [4, "Au présent, Julia rencontre sa grand-tante Ethel, qui lui apprend que Caroline, première épouse d’Archie, a été brûlée pour sorcellerie et enterrée dans le jardin sans pierre tombale. Ethel interdit qu’on perturbe sa tombe."], [5, "Julia cherche du réseau dans le jardin et appelle son père. Celui-ci lui apprend qu’un musée veut racheter Pemberton et qu’il voudrait installer Gram dans une résidence spécialisée."], [6, "Au marché, Caroline retrouve Hitty, une vieille amie guérisseuse, qui lui offre un mélange d’herbes pour l’aider à avoir un enfant, et la met en garde contre un danger."], [7, "Caroline achète de la viande chez le chasseur Elias, qui l’avertit que Hitty serait une sorcière et qu’elle ferait mieux de s’en éloigner."], [8, "Première nuit de Julia à Pemberton. Ethel lui apporte des couvertures et lui conseille de verrouiller sa porte, visiblement inquiète. Julia se souvient de la nuit où, à neuf ans, elle a entendu une voix de femme murmurer « see », et où une mèche de ses cheveux est devenue blanche."], [9, "Au milieu de la nuit, il fait soudain glacial dans la chambre de Julia. Elle entend des gémissements et des craquements d’escalier, puis tout s’arrête sans que la porte ne s’ouvre."], [10, "Le lendemain, Julia raconte ce qu’elle a entendu à Gram. Celle-ci répond calmement que ce n’était pas un rêve : c’était Caroline, la sorcière, qui n’aime pas qu’on déplace les peignes."], [11, "En 1692, Hiram, voisin de Caroline, vient chercher de l’aide pour sa femme Judith, très malade. Caroline se méfie du docteur Shaylor et part consulter Hitty, mais Molly désobéit et va chercher le médecin."], [12, "Au marché, Caroline ne trouve pas Hitty : Elias dit qu’elle est « partie ». Caroline rentre et découvre que Molly a ramené le docteur Shaylor chez les Hatch."], [13, "Au présent, Gram parle de Caroline, mais Julia est interrompue par le grille-pain qui se met à fumer."], [14, "Julia rencontre Henry Ziegler, un conservateur de musée aux manières et aux vêtements d’une autre époque. Il lui présente le projet d’extension à Pemberton et l’invite à dîner pour la convaincre."], [15, "Le docteur Shaylor réclame une grosse somme pour soigner Judith, et Caroline propose de payer pour éviter que Hiram perde son cheval. Quand le médecin veut inciser le cou de la malade, Caroline proteste vivement."], [16, "Judith est prise d’une crise de convulsions. Le médecin parle de possession diabolique et s’en va. Caroline suit les conseils de Hitty et refroidit Judith avec des linges mouillés pour faire baisser la fièvre."], [17, "Julia nettoie la cuisine, ce qui met Ethel en colère. Les lumières se mettent à clignoter, et Ethel affirme que Caroline est furieuse et répète à Julia de verrouiller sa porte la nuit."], [18, "Caroline rentre à Pemberton de nuit et croise Archie, inquiet. Il lui apprend que Hitty Atkins a été arrêtée pour sorcellerie. Caroline refuse d’y croire et rapporte du bouillon à Judith."], [19, "Au présent, Julia est réveillée à nouveau la nuit par un froid soudain et des pleurs de femme. Elle ouvre sa porte malgré l’avertissement d’Ethel."], [20, "Une semaine plus tard, Judith va mieux. Molly annonce à Caroline que Hitty a été jugée coupable et sera exécutée le lendemain. Caroline décide de la défendre."], [21, "Dans le couloir, Julia ne trouve personne, mais l’horloge s’est arrêtée et une lueur vient du grenier. La porte du grenier est verrouillée, et elle décide d’y entrer le lendemain."], [22, "Caroline se rend à la prison pour défendre Hitty. Elle voit alors passer, enchaîné, l’homme que tous appellent le Night Reaper, que la foule insulte."], [23, "Julia explore la maison pendant la journée et demande à Gram la clé du grenier, mais celle-ci refuse, avertissant que c’est dangereux."], [24, "Henry arrive pour dîner avec Julia, enchanté par le heurtoir de la porte. Julia aperçoit à nouveau une lueur bleue dans le grenier."], [25, "Au restaurant, Henry explique à Julia l’histoire des procès de sorcellerie de Salem et sa théorie sur la peur collective. Il laisse entendre que l’exécution de Caroline Eldridge est « troublante »."], [26, "Le jour de l’exécution de Hitty, Archie veut aller à la place avec Caroline. Elle accepte à contrecœur pour soutenir son amie."], [27, "Sur la place, Caroline ne supporte plus les insultes de la foule. Elle prend la parole pour défendre Hitty et dénonce l’injustice, au risque de se désigner elle-même."]];
+var ST={known:{},miss:{},done:{},box:{},due:{}};
+try{var raw=localStorage.getItem("witch-v1");if(raw){var o=JSON.parse(raw);ST.known=o.known||{};ST.miss=o.miss||{};ST.done=o.done||{};ST.box=o.box||{};ST.due=o.due||{}}}catch(e){}
+function save(){try{localStorage.setItem("witch-v1",JSON.stringify(ST))}catch(e){}}
+function stats(){
+  var kc=0,t=0;
+  DATA.forEach(function(d,i){if(state.filter==="all"||String(d[3])===state.filter){t++;if(ST.known[i]===1)kc++}});
+  var dn=Object.keys(ST.done).filter(function(k){return ST.done[k]}).length;
+  document.getElementById("prog").textContent="Mots maîtrisés : "+kc+" / "+t+" · Chapitres lus : "+dn+" / 84";var dc=0;DATA.forEach(function(d,i){if(isDue(i))dc++});document.getElementById("due").textContent="À réviser ("+dc+")";
+}
+grid.addEventListener("click",function(e){
+  var k=e.target.closest(".kn");
+  if(k){var i=+k.dataset.i,a=+k.dataset.a;ST.known[i]=a;srs(i,!!a);if(!a)ST.miss[i]=(ST.miss[i]||0)+1;else delete ST.miss[i];save();k.parentNode.className="cw "+(a?"kd":"ku");stats();return}
+  var d=e.target.closest(".dn");
+  if(d){ST.done[d.dataset.ch]=!ST.done[d.dataset.ch];save();render()}
+});
+function norm(t){return String(t).toLowerCase().replace(/^to\s+/,"").replace(/[^a-z ]/g,"").trim()}
+function rec(c,ok){
+  if(c.i==null)return;srs(c.i,ok);
+  if(!ok){ST.known[c.i]=0;ST.miss[c.i]=(ST.miss[c.i]||0)+1}
+  else{if(ST.miss[c.i]>0)ST.miss[c.i]--;if(ST.known[c.i]===0&&!ST.miss[c.i])ST.known[c.i]=1}
+  save();
+}
+function finish(ok){
+  Q.done=true;var c=Q.cur;if(ok)Q.score++;rec(c,ok);
+  document.getElementById("qfb").innerHTML='<p><b>'+(ok?"Bravo !":"Pas tout à fait.")+'</b> '+c.expl+'</p><button class="qbtn" id="qnext" type="button">'+(Q.i+1>=Q.list.length?"Voir le score":"Question suivante")+'</button>';
+  speak(c.word);
+}
+function listen(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,h=document.getElementById("qheard");
+  if(!SR){h.textContent="La reconnaissance vocale n’est pas disponible sur ce navigateur.";return}
+  try{
+    var r=new SR();r.lang=document.getElementById("vacc").value;
+    r.onresult=function(e){var t=e.results[0][0].transcript;h.textContent="J’ai entendu : "+t;var w=norm(Q.cur.word);finish(norm(t)===w||norm(t).indexOf(w)>=0)};
+    r.onerror=function(){h.textContent="Micro indisponible ou refusé. Essaie un autre mode."};
+    r.start();h.textContent="Je t’écoute…";
+  }catch(err){h.textContent="Micro indisponible."}
+}
+document.getElementById("sm").innerHTML=SUM.map(function(x){return '<div class="sc"><h3>Chapitre '+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("")+'<p class="count">Résumés des chapitres 1 à 27. Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots.</p>';
+var pch=document.getElementById("pch"),P={};
+pch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(84)).map(function(_,k){return '<option value="'+(k+1)+'">Chapitre '+(k+1)+'</option>'}).join("");
+function newPairs(){
+  var pool=DATA.filter(function(d){return pch.value==="all"||String(d[3])===pch.value});
+  var it=shuf(pool.slice()).slice(0,6),t=[];
+  it.forEach(function(d,i){t.push({p:i,t:d[0],l:"en"});t.push({p:i,t:d[2],l:"fr"})});
+  shuf(t);P={t:t,open:[],m:0,mv:0,n:it.length,t0:Date.now(),lock:false};
+  document.getElementById("pg").innerHTML=t.map(function(x,k){return '<button class="pt" type="button" data-k="'+k+'">?</button>'}).join("");
+  document.getElementById("pst").textContent="Associe chaque mot à sa traduction.";
+}
+document.getElementById("pg").addEventListener("click",function(e){
+  var b=e.target.closest(".pt");if(!b||P.lock||b.classList.contains("o")||b.classList.contains("m"))return;
+  var x=P.t[b.dataset.k];b.textContent=x.t;b.classList.add("o");if(x.l==="en")speak(x.t);P.open.push(b);
+  if(P.open.length<2)return;
+  P.mv++;var a=P.open[0],c=P.open[1],xa=P.t[a.dataset.k],xc=P.t[c.dataset.k];P.open=[];
+  if(xa.p===xc.p&&xa.l!==xc.l){a.className=c.className="pt m";P.m++;
+    if(P.m===P.n)document.getElementById("pst").textContent="Bravo ! "+Math.round((Date.now()-P.t0)/1000)+" s, "+P.mv+" essais.";}
+  else{P.lock=true;setTimeout(function(){[a,c].forEach(function(z){z.className="pt";z.textContent="?"});P.lock=false},800)}
+});
+document.getElementById("pnew").addEventListener("click",newPairs);pch.addEventListener("change",newPairs);
+document.getElementById("exp").addEventListener("click",function(){
+  var t=DATA.map(function(d){return d[0]+"\t"+d[1]+"\t"+d[2]+"\tChapitre "+d[3]}).join("\n"),m=document.getElementById("expm");
+  function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();m.textContent=ok?"Copié, colle-le dans un tableur.":"Copie impossible ici."}
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copié, colle-le dans un tableur."},fb)}catch(e){fb()}
+});
+
+function bindStep(sel,prev,next){
+  var el=document.getElementById(sel);
+  function go(d){var n=el.value==="all"?0:+el.value;n=Math.max(0,Math.min(84,n+d));el.value=n?String(n):"all";el.dispatchEvent(new Event("change"))}
+  document.getElementById(prev).addEventListener("click",function(){go(-1)});
+  document.getElementById(next).addEventListener("click",function(){go(1)});
+}
+bindStep("qch","qchp","qchn");bindStep("pch","pchprev","pchnext");
+
+var ID=[["break the ice", "briser la glace", "Let’s play a game to break the ice.", "Faisons un jeu pour briser la glace."], ["a piece of cake", "très facile", "The test was a piece of cake.", "Le test était très facile."], ["under the weather", "patraque, pas en forme", "I’m a bit under the weather today.", "Je ne me sens pas très bien aujourd’hui."], ["hit the sack", "aller se coucher", "I’m tired, I’m going to hit the sack.", "Je suis fatigué, je vais me coucher."], ["once in a blue moon", "très rarement", "We eat out once in a blue moon.", "On mange dehors très rarement."], ["bite the bullet", "serrer les dents et faire face", "I’ll bite the bullet and call him.", "Je vais serrer les dents et l’appeler."], ["cost an arm and a leg", "coûter les yeux de la tête", "That watch cost an arm and a leg.", "Cette montre a coûté les yeux de la tête."], ["let the cat out of the bag", "vendre la mèche", "He let the cat out of the bag about the party.", "Il a vendu la mèche pour la fête."], ["spill the beans", "révéler un secret", "Come on, spill the beans!", "Allez, dis-nous tout !"], ["on the same page", "être d’accord, sur la même longueur d’onde", "Let’s make sure we’re on the same page.", "Assurons-nous d’être sur la même longueur d’onde."], ["in hot water", "dans le pétrin", "You’ll be in hot water if you’re late.", "Tu seras dans le pétrin si tu es en retard."], ["a blessing in disguise", "un mal pour un bien", "Losing that job was a blessing in disguise.", "Perdre ce travail a été un mal pour un bien."], ["beat around the bush", "tourner autour du pot", "Stop beating around the bush.", "Arrête de tourner autour du pot."], ["call it a day", "arrêter pour aujourd’hui", "We’re tired, let’s call it a day.", "On est fatigués, arrêtons pour aujourd’hui."], ["get cold feet", "avoir peur au dernier moment", "She got cold feet before the exam.", "Elle a eu peur au dernier moment avant l’examen."], ["kill two birds with one stone", "faire d’une pierre deux coups", "I’ll shop on my way home and kill two birds with one stone.", "Je ferai les courses en rentrant et ferai d’une pierre deux coups."], ["the last straw", "la goutte d’eau qui fait déborder le vase", "His rude comment was the last straw.", "Sa remarque grossière a été la goutte d’eau."], ["through thick and thin", "contre vents et marées", "They stayed friends through thick and thin.", "Ils sont restés amis contre vents et marées."], ["out of the blue", "à l’improviste, sans prévenir", "He called me out of the blue.", "Il m’a appelé sans prévenir."], ["rain cats and dogs", "pleuvoir des cordes", "It’s raining cats and dogs.", "Il pleut des cordes."], ["take it easy", "se détendre, ne pas s’en faire", "Take it easy, there’s no rush.", "Détends-toi, rien ne presse."], ["hang in there", "tenir bon", "Hang in there, it will get better.", "Tiens bon, ça va s’améliorer."], ["keep an eye on", "surveiller", "Can you keep an eye on my bag?", "Peux-tu surveiller mon sac ?"], ["burn the midnight oil", "travailler tard dans la nuit", "She burned the midnight oil to finish.", "Elle a travaillé tard dans la nuit pour finir."], ["in the long run", "à long terme", "It will pay off in the long run.", "Ça sera rentable à long terme."], ["play it by ear", "improviser", "We don’t have a plan, let’s play it by ear.", "On n’a pas de plan, improvisons."], ["pull someone’s leg", "faire marcher quelqu’un", "Are you pulling my leg?", "Tu me fais marcher ?"], ["back to square one", "retour à la case départ", "The plan failed, so it’s back to square one.", "Le plan a échoué, retour à la case départ."], ["jump the gun", "agir trop tôt", "Don’t jump the gun, wait for the results.", "N’agis pas trop tôt, attends les résultats."], ["face the music", "assumer les conséquences", "He broke it, so he has to face the music.", "Il l’a cassé, donc il doit assumer."], ["the ball is in your court", "c’est à toi de jouer", "I made my offer, so the ball is in your court.", "J’ai fait mon offre, c’est à toi de jouer."], ["a drop in the ocean", "une goutte d’eau dans l’océan", "My help is just a drop in the ocean.", "Mon aide n’est qu’une goutte d’eau dans l’océan."], ["dig yourself into a hole", "s’enfoncer dans une situation difficile", "Every lie digs you deeper into a hole.", "Chaque mensonge t’enfonce davantage."], ["in the same boat", "dans la même situation", "We’re all in the same boat.", "Nous sommes tous dans la même situation."], ["dry as a bone", "complètement sec", "The ground is dry as a bone.", "Le sol est complètement sec."], ["a long shot", "une tentative peu probable", "Winning is a long shot.", "Gagner, c’est peu probable."], ["get the hang of it", "prendre le coup de main", "You’ll get the hang of it soon.", "Tu prendras bientôt le coup de main."], ["at the end of your rope", "à bout, à bout de nerfs", "I’m at the end of my rope.", "Je suis à bout."], ["sweat bullets", "transpirer à grosses gouttes", "He was sweating bullets in the heat.", "Il transpirait à grosses gouttes sous la chaleur."], ["luck of the draw", "le hasard", "Who sits where is the luck of the draw.", "Qui s’assoit où dépend du hasard."], ["turn over a new leaf", "tourner la page, changer de vie", "He decided to turn over a new leaf.", "Il a décidé de tourner la page."], ["cry over spilled milk", "regretter inutilement", "It’s done, so don’t cry over spilled milk.", "C’est fait, inutile de regretter."], ["keep your chin up", "garder le moral", "Keep your chin up, you’ll be fine.", "Garde le moral, tout ira bien."], ["no pain, no gain", "on n’a rien sans effort", "Keep digging, no pain, no gain.", "Continue, on n’a rien sans effort."], ["better late than never", "mieux vaut tard que jamais", "You’re late, but better late than never.", "Tu es en retard, mais mieux vaut tard que jamais."], ["cut corners", "bâcler, faire des économies sur la qualité", "The builder cut corners to save money.", "Le constructeur a bâclé pour économiser."], ["in a nutshell", "en un mot, en résumé", "In a nutshell, we lost.", "En résumé, nous avons perdu."], ["the tip of the iceberg", "la partie visible d’un problème plus grand", "This mistake is just the tip of the iceberg.", "Cette erreur n’est que la partie visible du problème."], ["a hot potato", "un sujet brûlant", "Money is a hot potato in this family.", "L’argent est un sujet brûlant dans cette famille."], ["barking up the wrong tree", "se tromper de piste", "If you blame me, you’re barking up the wrong tree.", "Si tu m’accuses, tu fais fausse route."], ["add insult to injury", "en rajouter une couche", "He lost my book and added insult to injury by laughing.", "Il a perdu mon livre et en a rajouté une couche en riant."], ["bite off more than you can chew", "voir trop grand", "I bit off more than I could chew with three jobs.", "J’ai vu trop grand avec trois emplois."], ["break a leg", "bonne chance (avant un spectacle)", "Break a leg tonight!", "Bonne chance pour ce soir !"], ["by the skin of your teeth", "de justesse", "We caught the train by the skin of our teeth.", "Nous avons eu le train de justesse."], ["get out of hand", "devenir incontrôlable", "The party got out of hand.", "La fête est devenue incontrôlable."], ["go the extra mile", "faire un effort supplémentaire", "She always goes the extra mile for her students.", "Elle fait toujours un effort supplémentaire pour ses élèves."], ["hit the nail on the head", "mettre dans le mille", "You hit the nail on the head.", "Tu as mis dans le mille."], ["in the nick of time", "juste à temps", "The firefighters arrived in the nick of time.", "Les pompiers sont arrivés juste à temps."], ["it’s not rocket science", "ce n’est pas compliqué", "Just press the button, it’s not rocket science.", "Appuie sur le bouton, ce n’est pas compliqué."], ["let sleeping dogs lie", "ne pas remuer le passé", "Don’t bring it up, let sleeping dogs lie.", "N’en parle pas, ne réveille pas le chat qui dort."], ["miss the boat", "rater le coche", "Sign up now or you’ll miss the boat.", "Inscris-toi maintenant ou tu rateras le coche."], ["on thin ice", "en situation risquée", "You’re on thin ice with the boss.", "Tu es sur un terrain glissant avec le patron."], ["pay through the nose", "payer un prix exorbitant", "We paid through the nose for those tickets.", "Nous avons payé ces billets une fortune."], ["put your foot in your mouth", "faire une gaffe", "I put my foot in my mouth at dinner.", "J’ai fait une gaffe pendant le dîner."], ["see eye to eye", "être du même avis", "We don’t always see eye to eye.", "Nous ne sommes pas toujours du même avis."], ["sit on the fence", "rester neutre", "He sits on the fence about the vote.", "Il reste neutre au sujet du vote."], ["speak of the devil", "quand on parle du loup", "Speak of the devil, here he is!", "Quand on parle du loup, le voilà !"], ["steal the show", "voler la vedette", "The little girl stole the show.", "La petite fille a volé la vedette."], ["take it with a grain of salt", "prendre avec des pincettes", "Take his story with a grain of salt.", "Prends son histoire avec des pincettes."], ["the elephant in the room", "le problème dont personne ne parle", "Nobody mentioned the elephant in the room.", "Personne n’a mentionné le problème dont tout le monde pense."], ["throw in the towel", "jeter l’éponge", "After three tries, he threw in the towel.", "Après trois essais, il a jeté l’éponge."], ["up in the air", "encore incertain", "Our plans are still up in the air.", "Nos projets sont encore incertains."], ["wrap your head around", "comprendre, saisir", "I can’t wrap my head around this rule.", "Je n’arrive pas à saisir cette règle."], ["you can’t judge a book by its cover", "l’habit ne fait pas le moine", "He looks tough, but you can’t judge a book by its cover.", "Il a l’air dur, mais l’habit ne fait pas le moine."], ["when pigs fly", "jamais, quand les poules auront des dents", "He’ll tidy his room when pigs fly.", "Il rangera sa chambre quand les poules auront des dents."], ["a dime a dozen", "très courant, sans valeur", "Good ideas aren’t a dime a dozen.", "Les bonnes idées ne courent pas les rues."], ["under pressure", "sous pression", "She works well under pressure.", "Elle travaille bien sous pression."], ["feel blue", "avoir le cafard", "I feel blue when it rains.", "J’ai le cafard quand il pleut."], ["go down in flames", "échouer lamentablement", "His plan went down in flames.", "Son plan a échoué lamentablement."], ["keep your fingers crossed", "croiser les doigts", "Keep your fingers crossed for me.", "Croise les doigts pour moi."], ["have a lot on your plate", "avoir beaucoup à faire", "I have a lot on my plate this week.", "J’ai beaucoup à faire cette semaine."], ["hold your horses", "du calme, attends un peu", "Hold your horses, I’m not ready!", "Du calme, je ne suis pas prêt !"], ["make ends meet", "joindre les deux bouts", "They work hard to make ends meet.", "Ils travaillent dur pour joindre les deux bouts."], ["on cloud nine", "aux anges", "She’s on cloud nine after the news.", "Elle est aux anges après la nouvelle."], ["pull yourself together", "se ressaisir", "Pull yourself together and try again.", "Ressaisis-toi et réessaie."], ["a shot in the dark", "une tentative au hasard", "My answer was just a shot in the dark.", "Ma réponse était un coup au hasard."], ["the early bird catches the worm", "l’avenir appartient à ceux qui se lèvent tôt", "Get up early, the early bird catches the worm.", "Lève-toi tôt, l’avenir appartient à ceux qui se lèvent tôt."], ["the whole nine yards", "tout le grand jeu", "They gave us the whole nine yards.", "Ils nous ont fait le grand jeu."], ["a pain in the neck", "un casse-pieds", "My little brother is a pain in the neck.", "Mon petit frère est un casse-pieds."], ["worth your salt", "compétent", "Any chef worth his salt knows this.", "Tout chef digne de ce nom sait ça."], ["bend over backwards", "se mettre en quatre", "She bent over backwards to help us.", "Elle s’est mise en quatre pour nous aider."], ["bite your tongue", "se retenir de parler", "I had to bite my tongue.", "J’ai dû me retenir de parler."], ["burn bridges", "couper les ponts", "Don’t burn bridges when you quit.", "Ne coupe pas les ponts en démissionnant."], ["by the book", "selon les règles", "The police did everything by the book.", "La police a tout fait selon les règles."], ["caught red-handed", "pris en flagrant délit", "He was caught red-handed.", "Il a été pris en flagrant délit."], ["come rain or shine", "quoi qu’il arrive", "We’ll be there, come rain or shine.", "Nous serons là, quoi qu’il arrive."], ["cross that bridge when you come to it", "on verra le moment venu", "Don’t worry yet, we’ll cross that bridge when we come to it.", "Ne t’inquiète pas, on verra le moment venu."], ["dead end", "impasse", "The talks reached a dead end.", "Les discussions sont dans l’impasse."], ["don’t count your chickens", "ne vends pas la peau de l’ours", "Don’t count your chickens before they hatch.", "Ne vends pas la peau de l’ours."], ["every cloud has a silver lining", "à quelque chose malheur est bon", "Cheer up, every cloud has a silver lining.", "Courage, à quelque chose malheur est bon."], ["fall on deaf ears", "ne pas être écouté", "His advice fell on deaf ears.", "Ses conseils n’ont pas été écoutés."], ["find your feet", "trouver ses marques", "It took her a month to find her feet.", "Il lui a fallu un mois pour trouver ses marques."], ["get your act together", "se reprendre en main", "You need to get your act together.", "Tu dois te reprendre en main."], ["give someone the cold shoulder", "snober quelqu’un", "She gave me the cold shoulder.", "Elle m’a snobé."], ["go back to the drawing board", "tout reprendre à zéro", "The idea failed, so back to the drawing board.", "L’idée a échoué, on reprend tout à zéro."], ["grab a bite", "manger un morceau", "Let’s grab a bite before the movie.", "Mangeons un morceau avant le film."], ["have second thoughts", "avoir des doutes", "I’m having second thoughts about it.", "J’ai des doutes à ce sujet."], ["hit the road", "se mettre en route", "It’s late, let’s hit the road.", "Il est tard, mettons-nous en route."], ["in over your head", "dépassé par la situation", "I’m in over my head with this job.", "Je suis dépassé par ce travail."], ["jump on the bandwagon", "suivre la mode", "Everyone jumped on the bandwagon.", "Tout le monde a suivi la mode."], ["keep a straight face", "garder son sérieux", "I couldn’t keep a straight face.", "Je n’ai pas pu garder mon sérieux."], ["lose your temper", "s’emporter", "Try not to lose your temper.", "Essaie de ne pas t’emporter."], ["make a long story short", "pour faire court", "To make a long story short, we missed it.", "Pour faire court, nous l’avons raté."], ["not my cup of tea", "pas du tout mon style", "Horror films aren’t my cup of tea.", "Les films d’horreur, ce n’est pas ma tasse de thé."], ["off the top of my head", "comme ça, sans réfléchir", "Off the top of my head, I’d say ten.", "Comme ça, sans réfléchir, je dirais dix."], ["on the ball", "vif, compétent", "Our team is really on the ball.", "Notre équipe est vraiment compétente."], ["once and for all", "une bonne fois pour toutes", "Let’s settle this once and for all.", "Réglons ça une bonne fois pour toutes."], ["out of order", "en panne", "The elevator is out of order.", "L’ascenseur est en panne."], ["over the moon", "ravi, aux anges", "They were over the moon about the baby.", "Ils étaient aux anges pour le bébé."], ["put your cards on the table", "jouer cartes sur table", "Let’s put our cards on the table.", "Jouons cartes sur table."], ["read between the lines", "lire entre les lignes", "If you read between the lines, he’s unhappy.", "Si tu lis entre les lignes, il est malheureux."], ["rock the boat", "jeter un pavé dans la mare", "Don’t rock the boat now.", "Ne jette pas un pavé dans la mare maintenant."], ["see the light", "comprendre enfin", "After a long talk, he saw the light.", "Après une longue discussion, il a enfin compris."], ["sleep on it", "prendre le temps de réfléchir", "I’ll sleep on it and tell you tomorrow.", "Je vais y réfléchir et te dire demain."], ["stand your ground", "tenir bon", "She stood her ground in the argument.", "Elle a tenu bon pendant la dispute."], ["take a rain check", "remettre à plus tard", "Can I take a rain check on dinner?", "Puis-je remettre le dîner à plus tard ?"], ["the best of both worlds", "le meilleur des deux mondes", "Living near the sea and the city is the best of both worlds.", "Vivre près de la mer et de la ville, c’est le meilleur des deux mondes."], ["tongue in cheek", "au second degré", "He said it tongue in cheek.", "Il l’a dit au second degré."], ["touch and go", "incertain, risqué", "It was touch and go for a while.", "Pendant un moment, rien n’était sûr."], ["two peas in a pod", "comme deux gouttes d’eau", "The twins are two peas in a pod.", "Les jumeaux se ressemblent comme deux gouttes d’eau."], ["up to you", "à toi de décider", "Pizza or pasta? It’s up to you.", "Pizza ou pâtes ? À toi de décider."], ["walk on eggshells", "marcher sur des œufs", "I walk on eggshells around him.", "Je marche sur des œufs avec lui."], ["water under the bridge", "une histoire passée", "That’s water under the bridge now.", "C’est du passé maintenant."], ["word of mouth", "bouche-à-oreille", "The café grew by word of mouth.", "Le café s’est fait connaître par le bouche-à-oreille."], ["you’re telling me!", "à qui le dis-tu !", "It’s so hot! — You’re telling me!", "Qu’est-ce qu’il fait chaud ! — À qui le dis-tu !"]];
+function renderIdioms(){
+  var q=document.getElementById("is").value.trim().toLowerCase(),n=0,h="";
+  ID.forEach(function(g,i){
+    if(q&&g[0].toLowerCase().indexOf(q)<0&&g[1].toLowerCase().indexOf(q)<0)return;
+    n++;h+='<div class="sc"><h3>'+g[0]+'<button class="ib" type="button" data-i="'+i+'" aria-label="Écouter">🔊</button></h3><p>'+g[1]+'</p><p class="ex">'+g[2]+' — '+g[3]+'</p></div>';
+  });
+  document.getElementById("il").innerHTML=h;
+  document.getElementById("icount").textContent=n+" expressions";
+}
+document.getElementById("is").addEventListener("input",renderIdioms);
+document.getElementById("il").addEventListener("click",function(e){
+  var b=e.target.closest(".ib");if(b){var g=ID[b.dataset.i];speak(g[0]+". "+g[2])}
+});
+renderIdioms();
+
+var PV=[["give up", "abandonner", "Don’t give up now.", "N’abandonne pas maintenant."], ["run away", "s’enfuir", "The boy ran away from home.", "Le garçon s’est enfui de chez lui."], ["figure out", "comprendre, trouver", "I can’t figure out the answer.", "Je n’arrive pas à trouver la réponse."], ["come across", "tomber sur", "I came across an old photo.", "Je suis tombé sur une vieille photo."], ["look for", "chercher", "I’m looking for my keys.", "Je cherche mes clés."], ["look after", "s’occuper de", "She looks after her grandmother.", "Elle s’occupe de sa grand-mère."], ["look up", "chercher (dans un dictionnaire)", "Look up the word in a dictionary.", "Cherche le mot dans un dictionnaire."], ["find out", "découvrir, apprendre", "I found out the truth.", "J’ai découvert la vérité."], ["turn on", "allumer", "Turn on the light, please.", "Allume la lumière, s’il te plaît."], ["turn off", "éteindre", "Turn off the TV.", "Éteins la télé."], ["put on", "mettre, enfiler", "Put on your jacket.", "Mets ta veste."], ["take off", "enlever, décoller", "Take off your shoes. The plane takes off at six.", "Enlève tes chaussures. L’avion décolle à six heures."], ["get up", "se lever", "I get up at seven.", "Je me lève à sept heures."], ["get on", "monter (dans un bus)", "We got on the bus.", "Nous sommes montés dans le bus."], ["get off", "descendre", "Get off at the next stop.", "Descends au prochain arrêt."], ["get along", "bien s’entendre", "We get along well.", "Nous nous entendons bien."], ["go on", "continuer", "Please go on with your story.", "Continue ton histoire, s’il te plaît."], ["go out", "sortir", "They go out every Friday.", "Ils sortent tous les vendredis."], ["come back", "revenir", "Come back soon!", "Reviens vite !"], ["come up with", "trouver (une idée)", "She came up with a great plan.", "Elle a trouvé un super plan."], ["break down", "tomber en panne", "Our car broke down.", "Notre voiture est tombée en panne."], ["break up", "rompre", "They broke up last week.", "Ils ont rompu la semaine dernière."], ["break into", "cambrioler, entrer par effraction", "Thieves broke into the shop.", "Des voleurs ont cambriolé le magasin."], ["bring up", "élever, évoquer", "Don’t bring up that subject.", "N’évoque pas ce sujet."], ["call off", "annuler", "They called off the match.", "Ils ont annulé le match."], ["carry on", "continuer", "Carry on digging.", "Continue de creuser."], ["check out", "vérifier, jeter un œil", "Check out this video.", "Regarde cette vidéo."], ["cheer up", "remonter le moral", "Cheer up, it’s only a test.", "Courage, ce n’est qu’un test."], ["cut off", "couper, isoler", "The storm cut off the village.", "L’orage a isolé le village."], ["dig up", "déterrer", "The dog dug up a bone.", "Le chien a déterré un os."], ["fall apart", "se désagréger", "The old chair fell apart.", "La vieille chaise s’est désagrégée."], ["fill in", "remplir (un formulaire)", "Fill in this form.", "Remplis ce formulaire."], ["fill up", "faire le plein, remplir", "Let’s fill up the car.", "Faisons le plein de la voiture."], ["give back", "rendre", "Give me back my pen.", "Rends-moi mon stylo."], ["hand in", "rendre (un devoir)", "Hand in your homework.", "Rends ton devoir."], ["hang out", "traîner avec", "I hang out with my friends.", "Je traîne avec mes amis."], ["hold on", "patienter", "Hold on, I’m coming.", "Attends, j’arrive."], ["keep on", "continuer à", "He kept on talking.", "Il a continué à parler."], ["keep up", "suivre le rythme", "I can’t keep up with you.", "Je n’arrive pas à te suivre."], ["let down", "décevoir", "Don’t let me down.", "Ne me déçois pas."], ["make up", "inventer", "He made up an excuse.", "Il a inventé une excuse."], ["pass out", "s’évanouir", "She passed out in the heat.", "Elle s’est évanouie à cause de la chaleur."], ["pick up", "ramasser, aller chercher", "Pick up your toys.", "Ramasse tes jouets."], ["point out", "signaler", "She pointed out a mistake.", "Elle a signalé une erreur."], ["put off", "reporter", "Don’t put it off until tomorrow.", "Ne le reporte pas à demain."], ["put up with", "supporter", "I can’t put up with the noise.", "Je ne supporte pas ce bruit."], ["run out of", "ne plus avoir de", "We ran out of water.", "Nous n’avions plus d’eau."], ["set off", "partir", "They set off at dawn.", "Ils sont partis à l’aube."], ["show up", "se présenter", "He didn’t show up.", "Il ne s’est pas présenté."], ["sit down", "s’asseoir", "Sit down, please.", "Assieds-toi, s’il te plaît."], ["slow down", "ralentir", "Slow down, the road is wet.", "Ralentis, la route est mouillée."], ["speak up", "parler plus fort", "Speak up, I can’t hear you.", "Parle plus fort, je ne t’entends pas."], ["take care of", "s’occuper de", "I’ll take care of the dog.", "Je m’occuperai du chien."], ["throw away", "jeter", "Don’t throw it away.", "Ne le jette pas."], ["try on", "essayer (un vêtement)", "Try on these shoes.", "Essaie ces chaussures."], ["wake up", "se réveiller", "I woke up late.", "Je me suis réveillé tard."], ["watch out", "faire attention", "Watch out for snakes!", "Fais attention aux serpents !"], ["work out", "s’entraîner, se résoudre", "It worked out fine.", "Ça s’est très bien passé."], ["write down", "noter", "Write down his number.", "Note son numéro."], ["ask out", "inviter à sortir", "He asked her out to dinner.", "Il l’a invitée à dîner."], ["back up", "sauvegarder, soutenir", "Back up your files every week.", "Sauvegarde tes fichiers chaque semaine."], ["blow up", "exploser, gonfler", "The balloon blew up.", "Le ballon a éclaté."], ["bring back", "rapporter, rappeler", "This song brings back memories.", "Cette chanson rappelle des souvenirs."], ["burn down", "brûler complètement", "The old barn burned down.", "La vieille grange a entièrement brûlé."], ["calm down", "se calmer", "Calm down and breathe.", "Calme-toi et respire."], ["catch up", "rattraper son retard", "I need to catch up on my reading.", "Je dois rattraper mon retard de lecture."], ["clean up", "nettoyer, ranger", "Clean up your room.", "Range ta chambre."], ["clear up", "éclaircir, se dégager", "The sky cleared up in the afternoon.", "Le ciel s’est dégagé l’après-midi."], ["cool down", "se refroidir, se calmer", "Let the soup cool down.", "Laisse la soupe refroidir."], ["count on", "compter sur", "You can count on me.", "Tu peux compter sur moi."], ["cut down", "réduire, abattre", "He cut down on sugar.", "Il a réduit le sucre."], ["deal with", "s’occuper de, gérer", "I’ll deal with the problem.", "Je vais gérer le problème."], ["dress up", "se déguiser, s’habiller élégamment", "The kids dressed up as pirates.", "Les enfants se sont déguisés en pirates."], ["drop by", "passer voir", "Drop by anytime.", "Passe quand tu veux."], ["drop off", "déposer", "Can you drop me off at school?", "Peux-tu me déposer à l’école ?"], ["eat out", "manger au restaurant", "We eat out on Fridays.", "Nous mangeons au restaurant le vendredi."], ["end up", "finir par", "We ended up at the beach.", "Nous avons fini à la plage."], ["fall behind", "prendre du retard", "Don’t fall behind in class.", "Ne prends pas de retard en classe."], ["fall out", "se brouiller, tomber", "They fell out over money.", "Ils se sont brouillés à cause de l’argent."], ["fill out", "remplir (un document)", "Fill out this form.", "Remplis ce formulaire."], ["get away", "s’échapper", "The thief got away.", "Le voleur s’est échappé."], ["get over", "se remettre de", "She got over the flu.", "Elle s’est remise de la grippe."], ["get through", "traverser, venir à bout de", "We got through a hard winter.", "Nous avons traversé un hiver difficile."], ["give away", "donner, révéler", "He gave away his old bike.", "Il a donné son vieux vélo."], ["go ahead", "vas-y", "Go ahead, ask your question.", "Vas-y, pose ta question."], ["go over", "revoir, examiner", "Let’s go over the lesson.", "Révisons la leçon."], ["grow up", "grandir", "I grew up in a small town.", "J’ai grandi dans une petite ville."], ["hang up", "raccrocher", "She hung up the phone.", "Elle a raccroché le téléphone."], ["head back", "rebrousser chemin", "We headed back before dark.", "Nous avons rebroussé chemin avant la nuit."], ["hurry up", "se dépêcher", "Hurry up, we’re late!", "Dépêche-toi, on est en retard !"], ["join in", "se joindre à", "Come and join in the game.", "Viens te joindre au jeu."], ["keep away", "rester à distance", "Keep away from the edge.", "Reste loin du bord."], ["knock down", "renverser, démolir", "They knocked down the old wall.", "Ils ont démoli le vieux mur."], ["knock out", "assommer, éliminer", "The punch knocked him out.", "Le coup l’a assommé."], ["lay off", "licencier", "The company laid off workers.", "L’entreprise a licencié des employés."], ["lie down", "s’allonger", "I need to lie down.", "J’ai besoin de m’allonger."], ["light up", "s’illuminer, allumer", "Her face lit up.", "Son visage s’est illuminé."], ["lock up", "enfermer", "Lock up the house before you go.", "Ferme la maison à clé avant de partir."], ["look forward to", "attendre avec impatience", "I look forward to seeing you.", "J’ai hâte de te voir."], ["look out", "faire attention", "Look out! A car is coming!", "Attention ! Une voiture arrive !"], ["make out", "distinguer, déchiffrer", "I can’t make out his handwriting.", "Je n’arrive pas à déchiffrer son écriture."], ["mix up", "confondre", "I mixed up the two names.", "J’ai confondu les deux noms."], ["move on", "passer à autre chose", "It’s time to move on.", "Il est temps de passer à autre chose."], ["move out", "déménager", "She moved out last year.", "Elle a déménagé l’an dernier."], ["open up", "s’ouvrir, se confier", "He finally opened up to me.", "Il s’est enfin confié à moi."], ["pay back", "rembourser", "I’ll pay you back tomorrow.", "Je te rembourserai demain."], ["pull over", "se garer sur le côté", "Pull over, please.", "Gare-toi sur le côté, s’il te plaît."], ["put away", "ranger", "Put away your toys.", "Range tes jouets."], ["put down", "poser, noter", "Put the bag down here.", "Pose le sac ici."], ["put out", "éteindre (un feu)", "They put out the fire.", "Ils ont éteint le feu."], ["rely on", "compter sur", "We rely on each other.", "Nous comptons l’un sur l’autre."], ["rule out", "exclure", "Doctors ruled out the flu.", "Les médecins ont exclu la grippe."], ["run into", "tomber sur (quelqu’un)", "I ran into an old friend.", "Je suis tombé sur un vieil ami."], ["run over", "écraser, renverser", "The car ran over a branch.", "La voiture a roulé sur une branche."], ["sell out", "être épuisé, trahir", "Tickets sold out in an hour.", "Les billets se sont vendus en une heure."], ["send back", "renvoyer", "Send it back if it’s broken.", "Renvoie-le s’il est cassé."], ["settle down", "se calmer, s’installer", "He wants to settle down.", "Il veut s’installer."], ["show off", "se vanter, frimer", "Stop showing off!", "Arrête de frimer !"], ["shut down", "fermer, éteindre", "The factory shut down.", "L’usine a fermé."], ["sign up", "s’inscrire", "Sign up for the course.", "Inscris-toi au cours."], ["sort out", "régler, trier", "We’ll sort it out tomorrow.", "Nous réglerons ça demain."], ["stand out", "se démarquer", "Her red coat stood out.", "Son manteau rouge se faisait remarquer."], ["step in", "intervenir", "The teacher stepped in.", "Le professeur est intervenu."], ["stick to", "s’en tenir à", "Stick to the plan.", "Tiens-toi au plan."], ["take after", "ressembler à (un parent)", "She takes after her mother.", "Elle ressemble à sa mère."], ["take over", "prendre le relais", "I’ll take over from here.", "Je prends le relais."], ["take up", "se mettre à", "He took up the guitar.", "Il s’est mis à la guitare."], ["tear down", "démolir", "They tore down the old school.", "Ils ont démoli l’ancienne école."], ["tell off", "gronder", "The teacher told him off.", "Le professeur l’a grondé."], ["think over", "réfléchir à", "Think it over tonight.", "Réfléchis-y cette nuit."], ["turn up", "arriver, monter (le son)", "He turned up late.", "Il est arrivé en retard."], ["use up", "épuiser, finir", "We used up all the water.", "Nous avons épuisé toute l’eau."], ["wear out", "user, épuiser", "These shoes wore out quickly.", "Ces chaussures se sont vite usées."], ["wipe out", "anéantir, essuyer", "The storm wiped out the crops.", "L’orage a anéanti les récoltes."], ["work on", "travailler sur", "She works on her essay.", "Elle travaille sur sa dissertation."]];
+function renderPV(){
+  var q=document.getElementById("pvs").value.trim().toLowerCase(),n=0,h="";
+  PV.forEach(function(g,i){
+    if(q&&g[0].toLowerCase().indexOf(q)<0&&g[1].toLowerCase().indexOf(q)<0)return;
+    n++;h+='<div class="sc"><h3>'+g[0]+'<button class="ib" type="button" data-i="'+i+'" aria-label="Écouter">🔊</button></h3><p>'+g[1]+'</p><p class="ex">'+g[2]+' — '+g[3]+'</p></div>';
+  });
+  document.getElementById("pvl").innerHTML=h;
+  document.getElementById("pvcount").textContent=n+" verbes";
+}
+document.getElementById("pvs").addEventListener("input",renderPV);
+document.getElementById("pvl").addEventListener("click",function(e){
+  var b=e.target.closest(".ib");if(b){var g=PV[b.dataset.i];speak(g[0]+". "+g[2])}
+});
+renderPV();
+
+var ESS={};["heir", "to entrust", "sturdy", "vacant", "spouse", "to cherish", "to conceal", "to bargain", "hostility", "estranged", "reception", "to scour", "ulterior motive", "benefactors", "will", "to purchase", "herbs", "widow", "peril", "curse", "solemnly", "to tread", "seclusion", "to lurk", "to relish", "thinly veiled", "birthright", "folklore", "cynicism", "hazy", "to huddle", "to crave", "to coax", "to detest", "to bestow", "to frequent", "to disobey", "unimpressed", "curator", "artifact", "authenticity", "craftsmanship", "pitch", "utmost", "to acquire", "to barter", "shabby", "reproach", "to overstep", "smug", "possession", "to heed", "to grumble", "shrewd", "con artist", "to seize", "to plunge", "sinister", "vivid", "surly", "to moan", "low-pitched", "wholeheartedly", "forthwith", "fortnight", "to ail", "travesty", "displeasure", "to disregard", "confines", "to deem", "eccentric", "frenzy", "swift", "innocence", "daunting", "reassured", "adjacent", "to incarcerate", "transgression", "wretched", "periphery", "nerve-racking", "to graze", "mass hysteria", "to catalog", "conspiracy theories", "to dampen", "assertions", "to discern", "deception", "populace", "to falter", "hushed", "hoarse", "to appeal to", "whimper", "to escalate", "hallucination", "prone to"].forEach(function(w){ESS[w]=1});
+var DAY=86400000,INT=[0,600000,DAY,3*DAY,7*DAY,21*DAY];
+function srs(i,ok){var b=ST.box[i]||1;b=ok?Math.min(5,b+1):1;ST.box[i]=b;ST.due[i]=Date.now()+INT[b]}
+function isDue(i){return ST.box[i]!=null&&ST.due[i]<=Date.now()}
+document.getElementById("ess").textContent="Mots essentiels ("+DATA.filter(function(d){return ESS[d[0]]}).length+")";
+document.getElementById("ess").addEventListener("click",function(){state.ess=!state.ess;this.setAttribute("aria-pressed",state.ess);render()});
+document.getElementById("due").addEventListener("click",function(){state.due=!state.due;this.setAttribute("aria-pressed",state.due);render()});
+function ordAll(){return DATA.map(function(_,i){return i}).sort(function(a,b){var ka=DATA[a][0].toLowerCase().replace(/^(to|the)\s+/,""),kb=DATA[b][0].toLowerCase().replace(/^(to|the)\s+/,"");return DATA[a][3]-DATA[b][3]||ka.localeCompare(kb,"en")||a-b})}
+buildFilters();render();
+</script>
+</body>
+</html>

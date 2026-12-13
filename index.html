@@ -11,14 +11,14 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --felt:#b84f0a; --felt-2:#8f3b06; --ink:#fff4e6; --ink-soft:#ffe2c4;
+  --felt:#123a3a; --felt-2:#0a1618; --ink:#e8fffd; --ink-soft:#8fd9d2; --cyan:#2be3da; --mag:#ff3d6e; --ora:#ff8a1f;
   --card:#fbf6e9; --card-edge:#d9cfb4; --black:#1d1b19; --red:#b3261e;
-  --chip:#7a3205; --chip-on:#fff4e6; --chip-on-ink:#7a3205;
+  --chip:#0f2f31; --chip-on:#2be3da; --chip-on-ink:#06201f;
   --serif:'Outfit','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--felt:#8f3b06;--felt-2:#6b2a03;--chip:#5a2503}
+  :root:not([data-theme="light"]){--felt:#123a3a;--felt-2:#0a1618;--chip:#0f2f31}
 }
 :root[data-theme="dark"]{--felt:#8f3b06;--felt-2:#6b2a03;--chip:#5a2503}
 *,*::before,*::after{box-sizing:inherit}
@@ -74,13 +74,13 @@ button.chip:focus-visible,.card:focus-visible{outline:3px solid #ffd76a;outline-
 select.chip{
   appearance:none;-webkit-appearance:none;min-width:190px;max-width:100%;cursor:pointer;
   font:500 .95rem var(--sans);color:var(--ink);
-  padding:9px 38px 9px 16px;border:1px solid rgba(243,236,216,.35);border-radius:999px;
-  background:var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f3ecd8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+  padding:9px 38px 9px 16px;border:1px solid rgba(43,227,218,.45);border-radius:999px;
+  background:var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232be3da' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
   transition:border-color .15s,background-color .15s;
 }
-select.chip:hover{border-color:rgba(243,236,216,.7);background-color:#8f3b06}
+select.chip:hover{border-color:rgba(243,236,216,.7);background-color:#13484a}
 select.chip:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
-select.chip option{background:#7a3205;color:#fff4e6}
+select.chip option{background:#0f2f31;color:#e8fffd}
 button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;text-align:center}
 .qbox,#gr details{background:var(--card);color:var(--black);border:1px solid var(--card-edge);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .qbox{max-width:620px;padding:22px}
@@ -127,37 +127,79 @@ button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;
 #is,#pvs{font:500 1rem var(--sans);padding:9px 14px;border-radius:999px;border:1px solid rgba(243,236,216,.4);background:var(--chip);color:var(--ink);min-width:240px}
 #is::placeholder,#pvs::placeholder{color:var(--ink-soft)}
 #tabs{font-weight:700;min-width:240px}
+
+body{background:radial-gradient(circle at 12% 96%,rgba(255,110,40,.16),transparent 38%),radial-gradient(ellipse at 50% 0%,var(--felt) 0%,var(--felt-2) 78%) var(--felt-2) fixed}
+h1{background:linear-gradient(90deg,var(--cyan),var(--mag) 70%,var(--ora));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(43,227,218,.28);border-radius:16px;padding:14px;margin:0 0 14px}
+.lab{display:block;margin:0 0 6px;font:700 .72rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.seg{display:flex;border:1px solid rgba(43,227,218,.5);border-radius:999px;overflow:hidden;margin:0 0 14px}
+.seg button{flex:1;background:transparent;color:var(--ink);border:0;padding:11px 6px;font:600 .9rem var(--sans);cursor:pointer}
+.seg button+button{border-left:1px solid rgba(43,227,218,.35)}
+.seg button[aria-pressed="true"]{background:var(--cyan);color:#06201f}
+.seg button:focus-visible{outline:3px solid #ffd76a;outline-offset:-3px}
+details.snd{margin:0 0 10px}
+details.snd summary{cursor:pointer;color:var(--ink-soft);font:600 .9rem var(--sans);padding:4px 0}
+details.snd[open] summary{margin-bottom:10px}
+#tabs{width:100%;font-size:1.02rem}
+#filters #fsel{flex:1 1 150px;min-width:0}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#06201f;border-color:var(--cyan)}
+.mwp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;margin:0 0 14px;max-width:720px}
+.mwl{display:block;margin:0 0 6px;font:700 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.mwf{width:100%;font:500 1rem var(--sans);padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.2);color:var(--ink)}
+.mwf::placeholder{color:var(--ink-soft)}
+.mwf:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.mwr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.mwh{margin:18px 0 8px;font:700 1.25rem var(--serif)}
+#mwres .sc,#mwlist .sc{max-width:720px}
+#mwlist .chip,#mwres .chip{margin-top:8px}
+#v-mine .sc .ex{font-style:normal}
 @media (prefers-reduced-motion:reduce){.in{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>The Witch – cartes de vocabulaire</h1>
-  <p class="sub">Cartes, quiz, verbes, expressions et grammaire pour The Witch (livre complet : chapitres 1 à 83 et épilogue (chapitre 84) ; le prologue est dans le chapitre 1). Touche une carte pour la retourner : anglais d’un côté, traduction de l’autre, avec la prononciation simplifiée.</p>
-  <div class="bar tabs">
+  
+  <p class="sub">Touche une carte pour la retourner : anglais d’un côté, traduction de l’autre. Utilise « Aller à » pour ouvrir les quiz, les verbes, la grammaire et plus.</p>
+  <div class="panel">
+    <label class="lab" for="tabs">Aller à</label>
     <select id="tabs" class="chip" aria-label="Section">
-      <option value="cards">Cartes</option>
+      <option value="cards">Cartes de vocabulaire</option>
+      <option value="mine">Mes mots (traduire et ajouter)</option>
       <option value="quiz">Quiz</option>
       <option value="verbs">Verbes irréguliers</option>
-      <option value="pairs">Paires</option>
-      <option value="story">Histoire</option>
+      <option value="pairs">Jeu de paires</option>
+      <option value="story">Histoire (résumés)</option>
       <option value="idioms">Expressions</option>
       <option value="pv">Verbes à particule</option>
       <option value="gram">Grammaire</option>
     </select>
   </div>
   <div id="v-cards">
-  <div class="bar" id="filters" role="group" aria-label="Chapitres"></div>
-  <div class="bar">
-    <button class="chip" id="shuffle" type="button">Mélanger</button>
-    <button class="chip" id="mode" type="button" aria-pressed="false">Voir le français d’abord</button>
-    <button class="chip" id="reset" type="button">Remettre dans l’ordre</button>
-    <button class="chip" id="ess" type="button" aria-pressed="false">Mots essentiels</button>
-    <button class="chip" id="due" type="button" aria-pressed="false">À réviser (0)</button>
-    <button class="chip" id="auto" type="button" aria-pressed="true">Son à la retournée</button>
-    <select id="vacc" class="chip" aria-label="Accent"><option value="en-US">Accent US</option><option value="en-GB">Accent UK</option></select>
-    <select id="vrate" class="chip" aria-label="Vitesse"><option value=".6">Lent</option><option value=".85" selected>Normal</option><option value="1.05">Rapide</option></select>
-    <span class="sp"></span>
+  <div class="panel">
+    <span class="lab">Chapitre</span>
+    <div class="row" id="filters" role="group" aria-label="Chapitres"></div>
+    <span class="lab">Afficher</span>
+    <div class="seg" role="group" aria-label="Filtre des cartes">
+      <button id="segall" type="button" aria-pressed="true">Toutes</button>
+      <button id="ess" type="button" aria-pressed="false">Essentiels</button>
+      <button id="due" type="button" aria-pressed="false">À réviser (0)</button>
+    </div>
+    <span class="lab">Ordre et sens</span>
+    <div class="row">
+      <button class="chip" id="shuffle" type="button">Mélanger</button>
+      <button class="chip" id="reset" type="button">Ordre du livre</button>
+      <button class="chip" id="mode" type="button" aria-pressed="false">Français d’abord</button>
+    </div>
+    <details class="snd">
+      <summary>Son et voix</summary>
+      <div class="row">
+        <button class="chip" id="auto" type="button" aria-pressed="true">Son à la retournée</button>
+        <select id="vacc" class="chip" aria-label="Accent"><option value="en-US">Accent US</option><option value="en-GB">Accent UK</option></select>
+        <select id="vrate" class="chip" aria-label="Vitesse"><option value=".6">Lent</option><option value=".85" selected>Normal</option><option value="1.05">Rapide</option></select>
+      </div>
+    </details>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <p class="count" id="prog"></p>
@@ -196,6 +238,20 @@ button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;
     <p class="sub">Expressions courantes de l’anglais, avec leur sens en français. Le bouton 🔊 prononce l’expression. Le quiz « Expressions » est dans l’onglet Quiz.</p>
     <div class="bar"><input id="is" type="search" placeholder="Chercher une expression" aria-label="Chercher une expression"><span class="count" id="icount"></span></div>
     <div id="il"></div>
+  </section>
+  <section id="v-mine" hidden>
+    <p class="sub">Tape un mot ou une expression anglaise que tu ne comprends pas : la page cherche sa traduction en français, avec la prononciation. Ajoute-le ensuite à ta liste pour le garder.</p>
+    <div class="mwp">
+      <label class="mwl" for="mwin">Mot ou expression en anglais</label>
+      <input id="mwin" class="mwf" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex : to scour, hunch, once in a blue moon">
+      <label class="mwl" for="mwctx" style="margin-top:12px">Phrase où tu l’as vu (facultatif)</label>
+      <input id="mwctx" class="mwf" type="text" autocomplete="off" spellcheck="false" placeholder="aide à choisir le bon sens">
+      <div class="mwr"><button class="chip" id="mwgo" type="button">Traduire</button><span class="count" id="mwst" aria-live="polite"></span></div>
+      <div id="mwres"></div>
+    </div>
+    <h2 class="mwh">Mes mots <span class="count" id="mwcount"></span></h2>
+    <div class="mwr"><button class="chip" id="mwcopy" type="button">Copier ma liste</button><span class="count" id="mwcm"></span></div>
+    <div id="mwlist"></div>
   </section>
   <section id="v-gram" hidden>
     <p class="sub">Les points de grammaire utiles pour lire le livre. Touche une règle pour la déplier.</p>
@@ -1021,7 +1077,7 @@ document.getElementById("shuffle").addEventListener("click",function(){
 });
 document.getElementById("mode").addEventListener("click",function(){
   state.frFirst=!state.frFirst;this.setAttribute("aria-pressed",state.frFirst);
-  this.textContent=state.frFirst?"Voir l’anglais d’abord":"Voir le français d’abord";render();
+  this.textContent=state.frFirst?"Anglais d’abord":"Français d’abord";render();
 });
 document.getElementById("reset").addEventListener("click",function(){state.shuffled=false;state.order=ordAll();render();});
 var autoSound=true,canSpeak="speechSynthesis" in window;
@@ -1152,7 +1208,7 @@ document.getElementById("qdir").addEventListener("click",function(){
   Q.dir=Q.dir==="en"?"fr":"en";this.setAttribute("aria-pressed",Q.dir==="fr");
   this.textContent=Q.dir==="en"?"Anglais → français":"Français → anglais";startQuiz();
 });
-var VIEWS={cards:"v-cards",quiz:"v-quiz",verbs:"v-verbs",pairs:"v-pairs",story:"v-story",idioms:"v-idioms",pv:"v-pv",gram:"v-gram"};
+var VIEWS={mine:"v-mine",cards:"v-cards",quiz:"v-quiz",verbs:"v-verbs",pairs:"v-pairs",story:"v-story",idioms:"v-idioms",pv:"v-pv",gram:"v-gram"};
 document.getElementById("tabs").addEventListener("change",function(){
   var v=this.value;
   Object.keys(VIEWS).forEach(function(k){document.getElementById(VIEWS[k]).hidden=(k!==v)});
@@ -1270,10 +1326,98 @@ var ESS={};["heir", "to entrust", "sturdy", "vacant", "spouse", "to cherish", "t
 var DAY=86400000,INT=[0,600000,DAY,3*DAY,7*DAY,21*DAY];
 function srs(i,ok){var b=ST.box[i]||1;b=ok?Math.min(5,b+1):1;ST.box[i]=b;ST.due[i]=Date.now()+INT[b]}
 function isDue(i){return ST.box[i]!=null&&ST.due[i]<=Date.now()}
-document.getElementById("ess").textContent="Mots essentiels ("+DATA.filter(function(d){return ESS[d[0]]}).length+")";
-document.getElementById("ess").addEventListener("click",function(){state.ess=!state.ess;this.setAttribute("aria-pressed",state.ess);render()});
-document.getElementById("due").addEventListener("click",function(){state.due=!state.due;this.setAttribute("aria-pressed",state.due);render()});
+document.getElementById("ess").textContent="Essentiels ("+DATA.filter(function(d){return ESS[d[0]]}).length+")";
+
+function setSeg(m){
+  state.ess=(m==="ess");state.due=(m==="due");
+  document.getElementById("segall").setAttribute("aria-pressed",m==="all");
+  document.getElementById("ess").setAttribute("aria-pressed",m==="ess");
+  document.getElementById("due").setAttribute("aria-pressed",m==="due");
+  render();
+}
+document.getElementById("segall").addEventListener("click",function(){setSeg("all")});
+document.getElementById("ess").addEventListener("click",function(){setSeg(state.ess?"all":"ess")});
+document.getElementById("due").addEventListener("click",function(){setSeg(state.due?"all":"due")});
 function ordAll(){return DATA.map(function(_,i){return i}).sort(function(a,b){var ka=DATA[a][0].toLowerCase().replace(/^(to|the)\s+/,""),kb=DATA[b][0].toLowerCase().replace(/^(to|the)\s+/,"");return DATA[a][3]-DATA[b][3]||ka.localeCompare(kb,"en")||a-b})}
+
+(function(){
+var KEY="witch-mywords",list=[],cur=null;
+try{list=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){list=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+var inp=document.getElementById("mwin"),ctx=document.getElementById("mwctx"),st=document.getElementById("mwst"),res=document.getElementById("mwres"),box=document.getElementById("mwlist");
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function card(w,extra){
+  var c=el("div","sc"),h=el("h3",null,w.word),b=el("button","ib","🔊");
+  b.type="button";b.setAttribute("aria-label","Écouter");
+  b.addEventListener("click",function(){speak(w.word+(w.example_en?". "+w.example_en:""))});
+  h.appendChild(b);c.appendChild(h);
+  if(w.pron)c.appendChild(el("p",null,w.pron));
+  c.appendChild(el("p",null,w.fr+(w.register?" ("+w.register+")":"")));
+  if(w.alt)c.appendChild(el("p","ex","Autres sens : "+w.alt));
+  if(w.example_en)c.appendChild(el("p","ex",w.example_en+(w.example_fr?" — "+w.example_fr:"")));
+  if(extra)c.appendChild(extra);
+  return c;
+}
+function renderList(){
+  box.textContent="";
+  document.getElementById("mwcount").textContent="("+list.length+")";
+  list.forEach(function(w,i){
+    var d=el("button","chip","Supprimer");d.type="button";
+    d.addEventListener("click",function(){list.splice(i,1);save();renderList()});
+    box.appendChild(card(w,d));
+  });
+  if(!list.length)box.appendChild(el("p","count","Ta liste est vide. Traduis un mot, puis ajoute-le ici."));
+}
+function showResult(w){
+  res.textContent="";cur=w;
+  var a=el("button","chip","Ajouter à mes mots");a.type="button";
+  a.addEventListener("click",function(){
+    var low=w.word.toLowerCase();
+    if(!list.some(function(x){return x.word.toLowerCase()===low})){list.unshift(w);save();renderList()}
+    a.textContent="Ajouté ✓";a.disabled=true;
+  });
+  res.appendChild(card(w,a));
+}
+function manual(word){
+  res.textContent="";
+  var wrap=el("div","sc"),f=el("input","mwf");f.type="text";f.placeholder="Écris la traduction en français";
+  var a=el("button","chip","Ajouter à mes mots");a.type="button";
+  a.addEventListener("click",function(){
+    if(!f.value.trim())return;
+    list.unshift({word:word,pron:"",fr:f.value.trim(),alt:"",register:"",example_en:"",example_fr:""});
+    save();renderList();res.textContent="";st.textContent="Ajouté.";inp.value="";
+  });
+  wrap.appendChild(el("h3",null,word));wrap.appendChild(f);wrap.appendChild(a);res.appendChild(wrap);
+}
+async function go(){
+  var w=inp.value.trim(),c=ctx.value.trim();
+  if(!w)return;
+  st.textContent="Je cherche la traduction…";res.textContent="";
+  var sample=null;
+  try{sample=await claude.use("sample")}catch(e){}
+  if(!sample){st.textContent="La traduction automatique n’est pas disponible ici. Tu peux écrire la traduction toi-même.";manual(w);return}
+  var prompt="Tu es un dictionnaire anglais-français pour un francophone qui apprend l’anglais. Réponds UNIQUEMENT avec un objet JSON, sans texte autour ni balises, de la forme {\"word\":\"\",\"pron\":\"\",\"fr\":\"\",\"alt\":\"\",\"register\":\"\",\"example_en\":\"\",\"example_fr\":\"\"}. word = le mot ou l’expression en anglais (forme de base, avec « to » pour un verbe). pron = prononciation simplifiée pour un francophone, syllabe accentuée en MAJUSCULES (exemple : ik-SEP-ch’n). fr = la traduction française la plus courante, courte, adaptée au contexte s’il y en a un. alt = d’autres sens courants en français, séparés par des virgules (vide si inutile). register = familier, vulgaire, soutenu ou argot si c’est le cas, sinon vide. example_en = une phrase d’exemple courte et simple que tu inventes. example_fr = sa traduction. Si le texte n’est pas de l’anglais, corrige-le ou traduis-le au mieux. Mot ou expression à traduire : "+JSON.stringify(w)+(c?". Phrase où il a été vu (pour choisir le bon sens) : "+JSON.stringify(c):"");
+  try{
+    var r=await sample.json(prompt,{modelTier:"quick"});
+    if(!r||!r.fr){st.textContent="Je n’ai pas trouvé de traduction. Réessaie, ou écris-la toi-même.";manual(w);return}
+    st.textContent="";
+    showResult({word:String(r.word||w),pron:String(r.pron||""),fr:String(r.fr),alt:String(r.alt||""),register:String(r.register||""),example_en:String(r.example_en||""),example_fr:String(r.example_fr||"")});
+  }catch(err){
+    var code=err&&err.code;
+    st.textContent=code==="not_granted"?"Tu as refusé l’accès à Claude. Tu peux écrire la traduction toi-même.":code==="rate_limited"?"Trop de demandes. Attends un instant puis réessaie.":"La traduction a échoué. Tu peux écrire la traduction toi-même.";
+    manual(w);
+  }
+}
+document.getElementById("mwgo").addEventListener("click",go);
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+document.getElementById("mwcopy").addEventListener("click",function(){
+  var t=list.map(function(w){return [w.word,w.pron,w.fr,w.example_en].join("\t")}).join("\n"),m=document.getElementById("mwcm");
+  if(!t){m.textContent="Rien à copier.";return}
+  function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();m.textContent=ok?"Copié.":"Copie impossible ici."}
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copié."},fb)}catch(e){fb()}
+});
+renderList();
+})();
 buildFilters();render();
 </script>
 </body>

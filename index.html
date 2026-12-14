@@ -1020,6 +1020,8 @@ var DATA=[
 ["passionate", "PA-ch’-nit", "passionné", 84, ["He is passionate about music.", "Il est passionné de musique."]],
 ["trunk", "treunk", "malle", 84, ["He lifted the trunk.", "Il a soulevé la malle."]]
 ];
+var EPI=84;
+function chl(n){return n===EPI?"Épilogue":"Chapitre "+n}
 var state={filter:"all",frFirst:false,shuffled:false,order:ordAll()};
 var grid=document.getElementById("grid"),filters=document.getElementById("filters"),count=document.getElementById("count");
 
@@ -1036,8 +1038,8 @@ function render(){
     var d=DATA[i];
     if(state.filter!=="all"&&String(d[3])!==state.filter)return;if(state.ess&&!ESS[d[0]])return;if(state.due&&!isDue(i))return;
     n++;
-    if(state.filter==="all"&&!state.shuffled&&d[3]!==last){last=d[3];html+='<h2 class="chap">Chapitre '+d[3]+' <button class="chip dn" type="button" data-ch="'+d[3]+'" aria-pressed="'+(!!ST.done[d[3]])+'">'+(ST.done[d[3]]?"✓ lu":"Marquer comme lu")+'</button></h2>';}
-    var exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]-1)%4],tag="Chapitre "+d[3],rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
+    if(state.filter==="all"&&!state.shuffled&&d[3]!==last){last=d[3];html+='<h2 class="chap">'+chl(d[3])+' <button class="chip dn" type="button" data-ch="'+d[3]+'" aria-pressed="'+(!!ST.done[d[3]])+'">'+(ST.done[d[3]]?"✓ lu":"Marquer comme lu")+'</button></h2>';}
+    var exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]-1)%4],tag=chl(d[3]),rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
     var inner=state.frFirst?faceHTML("front",su,d[2],"",tag,rank)+faceHTML("back",su,d[0],d[1],exTag,rank)
       :faceHTML("front",su,d[0],d[1],tag,rank)+faceHTML("back",su,d[2],d[0],exTag,rank);
     html+='<div class="cw '+cls+'"><button class="card" type="button" aria-pressed="false" aria-label="Carte '+d[0]+'">'+
@@ -1048,7 +1050,7 @@ function render(){
 }
 function buildFilters(){
   var h='<select id="fsel" class="chip" aria-label="Chapitre"><option value="all">Tous les chapitres</option>';
-  for(var c=1;c<=84;c++)h+='<option value="'+c+'">Chapitre '+c+'</option>';
+  for(var c=1;c<=84;c++)h+='<option value="'+c+'">'+chl(c)+'</option>';
   h+='</select><button class="chip" type="button" id="fprev" aria-label="Chapitre précédent">◀</button><button class="chip" type="button" id="fnext" aria-label="Chapitre suivant">▶</button>';
   filters.innerHTML=h;
   document.getElementById("fsel").value=state.filter;
@@ -1127,7 +1129,7 @@ renderVerbs();
 
 var Q={list:[],i:0,score:0,dir:"en",done:false};
 var qbox=document.getElementById("qbox"),qch=document.getElementById("qch"),qmode=document.getElementById("qmode"),qdir=document.getElementById("qdir");
-qch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(84)).map(function(_,k){return '<option value="'+(k+1)+'">Chapitre '+(k+1)+'</option>'}).join("");
+qch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(84)).map(function(_,k){return '<option value="'+(k+1)+'">'+chl(k+1)+'</option>'}).join("");
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function mkOpts(ans,pool){var o=[ans];shuf(pool.slice()).some(function(t){if(o.indexOf(t)<0)o.push(t);return o.length===4});return shuf(o)}
 function startQuiz(){
@@ -1139,7 +1141,7 @@ function startQuiz(){
     if(!pool.length){qbox.innerHTML='<p class="qres">Rien à revoir pour le moment</p><p>Reviens plus tard : tes cartes réapparaîtront quand elles seront à réviser, ou marque des cartes avec ✗.</p>';return}
     items=shuf(pool.slice()).slice(0,10).map(function(d){
       var ans=en?d[2]:d[0];
-      return {i:DATA.indexOf(d),word:d[0],tag:"Chapitre "+d[3],prompt:en?d[0]:d[2],sub:en?d[1]:"Trouve le mot anglais",ans:ans,
+      return {i:DATA.indexOf(d),word:d[0],tag:chl(d[3]),prompt:en?d[0]:d[2],sub:en?d[1]:"Trouve le mot anglais",ans:ans,
         opts:mkOpts(ans,DATA.map(function(x){return en?x[2]:x[0]})),say:d[0],expl:d[0]+" = "+d[2],sayFirst:en};
     });
   }else if(m==="particles"){
@@ -1255,9 +1257,9 @@ function listen(){
     r.start();h.textContent="Je t’écoute…";
   }catch(err){h.textContent="Micro indisponible."}
 }
-document.getElementById("sm").innerHTML=SUM.map(function(x){return '<div class="sc"><h3>Chapitre '+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("")+'<p class="count">Résumés de tout le livre (le chapitre 84 est l’épilogue). Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots.</p>';
+document.getElementById("sm").innerHTML=SUM.map(function(x){return '<div class="sc"><h3>'+chl(x[0])+'</h3><p>'+x[1]+'</p></div>'}).join("")+'<p class="count">Résumés de tout le livre (le chapitre 84 est l’épilogue). Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots.</p>';
 var pch=document.getElementById("pch"),P={};
-pch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(84)).map(function(_,k){return '<option value="'+(k+1)+'">Chapitre '+(k+1)+'</option>'}).join("");
+pch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(84)).map(function(_,k){return '<option value="'+(k+1)+'">'+chl(k+1)+'</option>'}).join("");
 function newPairs(){
   var pool=DATA.filter(function(d){return pch.value==="all"||String(d[3])===pch.value});
   var it=shuf(pool.slice()).slice(0,6),t=[];
